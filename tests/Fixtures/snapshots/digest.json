@@ -1,0 +1,107 @@
+{
+    "type": "message",
+    "attachments": [
+        {
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "contentUrl": null,
+            "content": {
+                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "type": "AdaptiveCard",
+                "version": "1.4",
+                "fallbackText": "2 Inventoros updates",
+                "msteams": {
+                    "width": "Full"
+                },
+                "body": [
+                    {
+                        "type": "Container",
+                        "style": "accent",
+                        "bleed": true,
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Hourly digest",
+                                "wrap": true,
+                                "size": "Small",
+                                "weight": "Bolder",
+                                "isSubtle": true
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "2 Inventoros updates",
+                                "wrap": true,
+                                "size": "Medium",
+                                "weight": "Bolder",
+                                "spacing": "None"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Acme Hardware · 1 Low stock, 1 Approval requested",
+                        "wrap": true,
+                        "isSubtle": true,
+                        "size": "Small"
+                    },
+                    {
+                        "type": "Container",
+                        "separator": true,
+                        "spacing": "Small",
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Low stock: Hex bolt M8",
+                                "wrap": true,
+                                "weight": "Bolder"
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "4 on hand (minimum 10).",
+                                "wrap": true,
+                                "isSubtle": true,
+                                "spacing": "None"
+                            }
+                        ],
+                        "selectAction": {
+                            "type": "Action.OpenUrl",
+                            "url": "https://inventory.example.com/products/12",
+                            "title": "Open in Inventoros"
+                        }
+                    },
+                    {
+                        "type": "Container",
+                        "separator": true,
+                        "spacing": "Small",
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Approval needed: purchase order PO-1007",
+                                "wrap": true,
+                                "weight": "Bolder"
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "Bolt Supply, USD 5,000.00",
+                                "wrap": true,
+                                "isSubtle": true,
+                                "spacing": "None"
+                            }
+                        ],
+                        "selectAction": {
+                            "type": "Action.OpenUrl",
+                            "url": "https://inventory.example.com/purchase-orders/7",
+                            "title": "Open in Inventoros"
+                        }
+                    }
+                ],
+                "actions": [
+                    {
+                        "type": "Action.OpenUrl",
+                        "title": "Open the delivery log",
+                        "url": "https://inventory.example.com/p/teams/log"
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -1,0 +1,88 @@
+{
+    "type": "message",
+    "attachments": [
+        {
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "contentUrl": null,
+            "content": {
+                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "type": "AdaptiveCard",
+                "version": "1.4",
+                "fallbackText": "Approval needed: purchase order PO-1007: Bolt Supply, USD 5,000.00",
+                "msteams": {
+                    "width": "Full"
+                },
+                "body": [
+                    {
+                        "type": "Container",
+                        "style": "accent",
+                        "bleed": true,
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Approval requested",
+                                "wrap": true,
+                                "size": "Small",
+                                "weight": "Bolder",
+                                "isSubtle": true
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "Approval needed: purchase order PO-1007",
+                                "wrap": true,
+                                "size": "Medium",
+                                "weight": "Bolder",
+                                "spacing": "None"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Bolt Supply, USD 5,000.00",
+                        "wrap": true
+                    },
+                    {
+                        "type": "FactSet",
+                        "facts": [
+                            {
+                                "title": "Requested by",
+                                "value": "Rae Requester"
+                            },
+                            {
+                                "title": "Amount",
+                                "value": "5,000.00"
+                            },
+                            {
+                                "title": "Reference",
+                                "value": "PO-1007"
+                            }
+                        ],
+                        "spacing": "Medium"
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Approve or reject this request in Inventoros.",
+                        "wrap": true,
+                        "isSubtle": true,
+                        "spacing": "Medium"
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Acme Hardware · Approval requested · {{DATE(2026-10-05T12:00:00Z, SHORT)}} {{TIME(2026-10-05T12:00:00Z)}}",
+                        "wrap": true,
+                        "size": "Small",
+                        "isSubtle": true,
+                        "spacing": "Medium"
+                    }
+                ],
+                "actions": [
+                    {
+                        "type": "Action.OpenUrl",
+                        "title": "Review in Inventoros",
+                        "url": "https://inventory.example.com/purchase-orders/7"
+                    }
+                ]
+            }
+        }
+    ]
+}

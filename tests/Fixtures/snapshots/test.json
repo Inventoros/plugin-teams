@@ -1,0 +1,55 @@
+{
+    "type": "message",
+    "attachments": [
+        {
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "contentUrl": null,
+            "content": {
+                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "type": "AdaptiveCard",
+                "version": "1.4",
+                "fallbackText": "Inventoros is connected",
+                "msteams": {
+                    "width": "Full"
+                },
+                "body": [
+                    {
+                        "type": "Container",
+                        "style": "good",
+                        "bleed": true,
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Inventoros",
+                                "wrap": true,
+                                "size": "Small",
+                                "weight": "Bolder",
+                                "isSubtle": true
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "Inventoros is connected",
+                                "wrap": true,
+                                "size": "Medium",
+                                "weight": "Bolder",
+                                "spacing": "None"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Notifications from Acme Hardware will appear in this channel.",
+                        "wrap": true
+                    }
+                ],
+                "actions": [
+                    {
+                        "type": "Action.OpenUrl",
+                        "title": "Open in Inventoros",
+                        "url": "https://inventory.example.com"
+                    }
+                ]
+            }
+        }
+    ]
+}

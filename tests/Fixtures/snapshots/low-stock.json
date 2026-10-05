@@ -1,0 +1,85 @@
+{
+    "type": "message",
+    "attachments": [
+        {
+            "contentType": "application/vnd.microsoft.card.adaptive",
+            "contentUrl": null,
+            "content": {
+                "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                "type": "AdaptiveCard",
+                "version": "1.4",
+                "fallbackText": "Low stock: Hex bolt M8: 4 on hand (minimum 10).",
+                "msteams": {
+                    "width": "Full"
+                },
+                "body": [
+                    {
+                        "type": "Container",
+                        "style": "warning",
+                        "bleed": true,
+                        "items": [
+                            {
+                                "type": "TextBlock",
+                                "text": "Low stock",
+                                "wrap": true,
+                                "size": "Small",
+                                "weight": "Bolder",
+                                "isSubtle": true
+                            },
+                            {
+                                "type": "TextBlock",
+                                "text": "Low stock: Hex bolt M8",
+                                "wrap": true,
+                                "size": "Medium",
+                                "weight": "Bolder",
+                                "spacing": "None"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "4 on hand (minimum 10).",
+                        "wrap": true
+                    },
+                    {
+                        "type": "FactSet",
+                        "facts": [
+                            {
+                                "title": "SKU",
+                                "value": "HB-M8"
+                            },
+                            {
+                                "title": "On hand",
+                                "value": "4"
+                            },
+                            {
+                                "title": "Minimum",
+                                "value": "10"
+                            },
+                            {
+                                "title": "Category",
+                                "value": "Fasteners"
+                            }
+                        ],
+                        "spacing": "Medium"
+                    },
+                    {
+                        "type": "TextBlock",
+                        "text": "Acme Hardware · Low stock · {{DATE(2026-10-05T12:34:56Z, SHORT)}} {{TIME(2026-10-05T12:34:56Z)}}",
+                        "wrap": true,
+                        "size": "Small",
+                        "isSubtle": true,
+                        "spacing": "Medium"
+                    }
+                ],
+                "actions": [
+                    {
+                        "type": "Action.OpenUrl",
+                        "title": "Open in Inventoros",
+                        "url": "https://inventory.example.com/products/12"
+                    }
+                ]
+            }
+        }
+    ]
+}
