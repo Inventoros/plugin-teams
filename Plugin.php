@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Microsoft Teams: the Inventoros Official plugin template.
+ * Microsoft Teams: Inventoros notifications in Teams channels, through Teams
+ * Workflows webhooks and Adaptive Cards.
  *
  * Inventoros requires this file once per PHP process and calls the closure it
  * returns once per application (route:cache and the test suite boot more than
