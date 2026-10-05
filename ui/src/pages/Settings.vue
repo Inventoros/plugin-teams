@@ -24,10 +24,7 @@ const GUIDE_URL = 'https://github.com/Inventoros/plugin-teams/blob/main/docs/SET
 
 const when = (iso) => (iso ? new Date(iso).toLocaleString(document.documentElement.lang || undefined) : t('common.never'));
 const limitedEvents = computed(() => Object.keys(props.limited).map((type) => t(`events.${type}`)).join(', '));
-const steps = computed(() => {
-    const list = t('settings.setup.steps');
-    return Array.isArray(list) ? list : [1, 2, 3, 4, 5].map((n) => t(`settings.setup.steps.${n - 1}`));
-});
+const steps = computed(() => [1, 2, 3, 4, 5].map((n) => t(`settings.setup.step${n}`)));
 
 const channelModal = ref(false);
 const editingChannel = ref(null);

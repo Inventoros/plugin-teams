@@ -52,13 +52,11 @@
         "rulesCount": "Regeln",
         "setup": {
             "title": "Teams-Kanal verbinden",
-            "steps": [
-                "Öffnen Sie in Teams den Kanal, wählen Sie Weitere Optionen (...) und dann Workflows.",
-                "Wählen Sie die Vorlage \"Send webhook alerts to a channel\" und schließen Sie den Assistenten ab.",
-                "Kopieren Sie die Workflow-URL, die Teams am Ende anzeigt.",
-                "Fügen Sie hier einen Kanal hinzu, fügen Sie die URL ein und senden Sie eine Testnachricht.",
-                "Fügen Sie eine Regel hinzu, um festzulegen, welche Ereignisse der Kanal erhält."
-            ],
+            "step1": "Öffnen Sie in Teams den Kanal, wählen Sie Weitere Optionen (...) und dann Workflows.",
+            "step2": "Wählen Sie die Vorlage \"Send webhook alerts to a channel\" und schließen Sie den Assistenten ab.",
+            "step3": "Kopieren Sie die Workflow-URL, die Teams am Ende anzeigt.",
+            "step4": "Fügen Sie hier einen Kanal hinzu, fügen Sie die URL ein und senden Sie eine Testnachricht.",
+            "step5": "Fügen Sie eine Regel hinzu, um festzulegen, welche Ereignisse der Kanal erhält.",
             "guide": "Schritt-für-Schritt-Anleitung"
         }
     },

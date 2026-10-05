@@ -52,13 +52,11 @@
         "rulesCount": "Règles",
         "setup": {
             "title": "Connecter un canal Teams",
-            "steps": [
-                "Dans Teams, ouvrez le canal, choisissez Plus d'options (...) puis Workflows.",
-                "Choisissez le modèle \"Send webhook alerts to a channel\" et terminez l'assistant.",
-                "Copiez l'URL du workflow que Teams affiche à la fin.",
-                "Ajoutez un canal ici, collez l'URL et envoyez un message de test.",
-                "Ajoutez une règle pour choisir les événements que reçoit le canal."
-            ],
+            "step1": "Dans Teams, ouvrez le canal, choisissez Plus d'options (...) puis Workflows.",
+            "step2": "Choisissez le modèle \"Send webhook alerts to a channel\" et terminez l'assistant.",
+            "step3": "Copiez l'URL du workflow que Teams affiche à la fin.",
+            "step4": "Ajoutez un canal ici, collez l'URL et envoyez un message de test.",
+            "step5": "Ajoutez une règle pour choisir les événements que reçoit le canal.",
             "guide": "Guide pas à pas"
         }
     },

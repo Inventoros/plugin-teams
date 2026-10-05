@@ -52,13 +52,11 @@
         "rulesCount": "Reguły",
         "setup": {
             "title": "Połącz kanał Teams",
-            "steps": [
-                "W Teams otwórz kanał, wybierz Więcej opcji (...), a następnie Przepływy pracy.",
-                "Wybierz szablon \"Send webhook alerts to a channel\" i dokończ kreator.",
-                "Skopiuj adres URL przepływu pracy wyświetlony przez Teams na końcu.",
-                "Dodaj tutaj kanał, wklej adres URL i wyślij wiadomość testową.",
-                "Dodaj regułę, aby wybrać zdarzenia, które otrzymuje kanał."
-            ],
+            "step1": "W Teams otwórz kanał, wybierz Więcej opcji (...), a następnie Przepływy pracy.",
+            "step2": "Wybierz szablon \"Send webhook alerts to a channel\" i dokończ kreator.",
+            "step3": "Skopiuj adres URL przepływu pracy wyświetlony przez Teams na końcu.",
+            "step4": "Dodaj tutaj kanał, wklej adres URL i wyślij wiadomość testową.",
+            "step5": "Dodaj regułę, aby wybrać zdarzenia, które otrzymuje kanał.",
             "guide": "Przewodnik krok po kroku"
         }
     },

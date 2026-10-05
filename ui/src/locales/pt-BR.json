@@ -52,13 +52,11 @@
         "rulesCount": "Regras",
         "setup": {
             "title": "Conectar um canal do Teams",
-            "steps": [
-                "No Teams, abra o canal, escolha Mais opções (...) e depois Fluxos de trabalho.",
-                "Escolha o modelo \"Send webhook alerts to a channel\" e conclua o assistente.",
-                "Copie a URL do fluxo de trabalho que o Teams mostra no final.",
-                "Adicione um canal aqui, cole a URL e envie uma mensagem de teste.",
-                "Adicione uma regra para escolher quais eventos o canal recebe."
-            ],
+            "step1": "No Teams, abra o canal, escolha Mais opções (...) e depois Fluxos de trabalho.",
+            "step2": "Escolha o modelo \"Send webhook alerts to a channel\" e conclua o assistente.",
+            "step3": "Copie a URL do fluxo de trabalho que o Teams mostra no final.",
+            "step4": "Adicione um canal aqui, cole a URL e envie uma mensagem de teste.",
+            "step5": "Adicione uma regra para escolher quais eventos o canal recebe.",
             "guide": "Guia passo a passo"
         }
     },

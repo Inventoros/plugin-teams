@@ -52,13 +52,11 @@
         "rulesCount": "Regole",
         "setup": {
             "title": "Collega un canale di Teams",
-            "steps": [
-                "In Teams, apri il canale, scegli Altre opzioni (...) e poi Flussi di lavoro.",
-                "Scegli il modello \"Send webhook alerts to a channel\" e completa la procedura guidata.",
-                "Copia l'URL del flusso di lavoro che Teams mostra alla fine.",
-                "Aggiungi qui un canale, incolla l'URL e invia un messaggio di prova.",
-                "Aggiungi una regola per scegliere quali eventi riceve il canale."
-            ],
+            "step1": "In Teams, apri il canale, scegli Altre opzioni (...) e poi Flussi di lavoro.",
+            "step2": "Scegli il modello \"Send webhook alerts to a channel\" e completa la procedura guidata.",
+            "step3": "Copia l'URL del flusso di lavoro che Teams mostra alla fine.",
+            "step4": "Aggiungi qui un canale, incolla l'URL e invia un messaggio di prova.",
+            "step5": "Aggiungi una regola per scegliere quali eventi riceve il canale.",
             "guide": "Guida passo passo"
         }
     },

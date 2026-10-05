@@ -52,13 +52,11 @@
         "rulesCount": "Kurallar",
         "setup": {
             "title": "Bir Teams kanalı bağlayın",
-            "steps": [
-                "Teams'te kanalı açın, Diğer seçenekler (...) ve ardından İş akışları'nı seçin.",
-                "\"Send webhook alerts to a channel\" şablonunu seçin ve sihirbazı tamamlayın.",
-                "Teams'in sonunda gösterdiği iş akışı URL'sini kopyalayın.",
-                "Burada bir kanal ekleyin, URL'yi yapıştırın ve bir test mesajı gönderin.",
-                "Kanalın hangi olayları alacağını seçmek için bir kural ekleyin."
-            ],
+            "step1": "Teams'te kanalı açın, Diğer seçenekler (...) ve ardından İş akışları'nı seçin.",
+            "step2": "\"Send webhook alerts to a channel\" şablonunu seçin ve sihirbazı tamamlayın.",
+            "step3": "Teams'in sonunda gösterdiği iş akışı URL'sini kopyalayın.",
+            "step4": "Burada bir kanal ekleyin, URL'yi yapıştırın ve bir test mesajı gönderin.",
+            "step5": "Kanalın hangi olayları alacağını seçmek için bir kural ekleyin.",
             "guide": "Adım adım kılavuz"
         }
     },

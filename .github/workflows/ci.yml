@@ -149,6 +149,73 @@ jobs:
         working-directory: core
         run: php artisan test --filter=Plugin
 
+  e2e:
+    name: browser
+    needs: ui
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Inventoros
+        uses: actions/checkout@v4
+        with:
+          repository: Inventoros/Inventoros
+          ref: ${{ env.INVENTOROS_REF }}
+          path: core
+
+      - name: Check out the plugin into plugins/
+        uses: actions/checkout@v4
+        with:
+          path: core/plugins/${{ env.PLUGIN_SLUG }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: core/plugins/${{ env.PLUGIN_SLUG }}/dist
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_sqlite, sqlite3, dom, filter, gd, json, libxml, openssl, pcre, phar, tokenizer, zip, bcmath
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install, build and seed Inventoros with the plugin active
+        working-directory: core
+        run: |
+          composer install --no-interaction --prefer-dist
+          npm ci
+          npm run build
+          cp .env.example .env
+          sed -i 's|^APP_URL=.*|APP_URL=http://127.0.0.1:8000|' .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --force
+          php artisan db:seed --class=E2ETestSeeder --force
+          php artisan plugin:activate ${{ env.PLUGIN_SLUG }}
+
+      - name: Install Playwright
+        working-directory: core
+        run: npx playwright install --with-deps chromium
+
+      - name: Use the Microsoft Teams pages in a browser
+        working-directory: core
+        env:
+          CI: true
+          APP_URL: http://127.0.0.1:8000
+        run: |
+          php artisan serve --host=127.0.0.1 --port=8000 > /tmp/serve.log 2>&1 &
+          sleep 3
+          npx playwright test -c plugins/${{ env.PLUGIN_SLUG }}/e2e/playwright.config.ts
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-results
+          path: core/plugins/${{ env.PLUGIN_SLUG }}/e2e/test-results/
+
   package:
     name: package + install from ZIP
     needs: tests

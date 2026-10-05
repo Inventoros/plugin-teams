@@ -52,13 +52,11 @@
         "rulesCount": "规则",
         "setup": {
             "title": "连接 Teams 频道",
-            "steps": [
-                "在 Teams 中打开频道，选择\"更多选项\"(...)，然后选择\"工作流\"。",
-                "选择模板 \"Send webhook alerts to a channel\" 并完成向导。",
-                "复制 Teams 在最后显示的工作流 URL。",
-                "在此添加频道，粘贴 URL 并发送测试消息。",
-                "添加规则，选择该频道接收哪些事件。"
-            ],
+            "step1": "在 Teams 中打开频道，选择\"更多选项\"(...)，然后选择\"工作流\"。",
+            "step2": "选择模板 \"Send webhook alerts to a channel\" 并完成向导。",
+            "step3": "复制 Teams 在最后显示的工作流 URL。",
+            "step4": "在此添加频道，粘贴 URL 并发送测试消息。",
+            "step5": "添加规则，选择该频道接收哪些事件。",
             "guide": "分步指南"
         }
     },

@@ -52,13 +52,11 @@
         "rulesCount": "Regels",
         "setup": {
             "title": "Een Teams-kanaal koppelen",
-            "steps": [
-                "Open in Teams het kanaal, kies Meer opties (...) en daarna Werkstromen.",
-                "Kies de sjabloon \"Send webhook alerts to a channel\" en rond de wizard af.",
-                "Kopieer de werkstroom-URL die Teams aan het einde toont.",
-                "Voeg hier een kanaal toe, plak de URL en stuur een testbericht.",
-                "Voeg een regel toe om te kiezen welke gebeurtenissen het kanaal ontvangt."
-            ],
+            "step1": "Open in Teams het kanaal, kies Meer opties (...) en daarna Werkstromen.",
+            "step2": "Kies de sjabloon \"Send webhook alerts to a channel\" en rond de wizard af.",
+            "step3": "Kopieer de werkstroom-URL die Teams aan het einde toont.",
+            "step4": "Voeg hier een kanaal toe, plak de URL en stuur een testbericht.",
+            "step5": "Voeg een regel toe om te kiezen welke gebeurtenissen het kanaal ontvangt.",
             "guide": "Stapsgewijze handleiding"
         }
     },
