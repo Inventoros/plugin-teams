@@ -17,7 +17,7 @@
     "inventoros": {
         "official": true,
         "tier": "free",
-        "namespace": "Inventoros\Plugins\Teams",
+        "namespace": "Inventoros\\Plugins\\Teams",
         "table_prefix": "plg_teams_",
         "permission_prefix": "teams.",
         "route_prefix": "teams",

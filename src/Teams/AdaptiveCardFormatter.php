@@ -39,6 +39,9 @@ final class AdaptiveCardFormatter implements Formatter
 
     private const DIGEST_LINES = 40;
 
+    /** Bytes the digest lines may use, leaving room for the rest of the card. */
+    private const DIGEST_BYTES = 20000;
+
     private const MAX_FACTS = 10;
 
     /**
@@ -107,6 +110,10 @@ final class AdaptiveCardFormatter implements Formatter
             $this->text(CardText::escape(CardText::truncate($context->organizationName.' · '.$this->counts($events), 1000)), ['isSubtle' => true, 'size' => 'Small']),
         ];
 
+        // Teams refuses messages over about 28 KB: lines stop at DIGEST_LINES
+        // or when the budget is spent, and the rest is a pointer to the log.
+        $shown = 0;
+        $used = 0;
         foreach (array_slice($events, 0, self::DIGEST_LINES) as $event) {
             $items = [$this->text(CardText::escape(CardText::truncate($event->title, 200)), ['weight' => 'Bolder'])];
 
@@ -121,12 +128,19 @@ final class AdaptiveCardFormatter implements Formatter
                 $line['selectAction'] = ['type' => 'Action.OpenUrl', 'url' => $url, 'title' => __('teams::messages.buttons.open')];
             }
 
+            $size = strlen((string) json_encode($line, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            if ($used + $size > self::DIGEST_BYTES) {
+                break;
+            }
+
             $body[] = $line;
+            $used += $size;
+            $shown++;
         }
 
         $actions = [];
-        if ($count > self::DIGEST_LINES) {
-            $body[] = $this->text(CardText::escape(__('teams::messages.digest.more', ['count' => $count - self::DIGEST_LINES])), ['isSubtle' => true, 'spacing' => 'Medium']);
+        if ($count > $shown) {
+            $body[] = $this->text(CardText::escape(__('teams::messages.digest.more', ['count' => $count - $shown])), ['isSubtle' => true, 'spacing' => 'Medium']);
         }
         $logUrl = CardText::url($context->logUrl);
         if ($logUrl !== null) {
