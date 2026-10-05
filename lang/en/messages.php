@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'saved' => 'Starter settings saved.',
+    'saved' => 'Microsoft Teams settings saved.',
 ];

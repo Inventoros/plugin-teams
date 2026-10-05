@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Microsoft Teams</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="26" cy="23" r="6"/>
+    <path d="M16 47v-6a10 10 0 0 1 16-8M38 18a5 5 0 0 1 0 10M40 32a8 8 0 0 1 6 2"/><path d="M35 39h13l-3-3m3 3-3 3M48 46H35l3-3m-3 3 3 3"/>
+  </g>
+</svg>

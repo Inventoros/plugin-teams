@@ -10,19 +10,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('plg_starter_activity', function (Blueprint $table) {
+        Schema::create('plg_teams_settings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('organization_id')->constrained('organizations')->cascadeOnDelete();
-            $table->string('type', 40);
-            $table->string('message');
-            $table->timestamp('created_at')->nullable();
+            $table->string('key', 64);
+            $table->json('value')->nullable();
+            $table->timestamps();
 
-            $table->index(['organization_id', 'created_at']);
+            $table->unique(['organization_id', 'key']);
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('plg_starter_activity');
+        Schema::dropIfExists('plg_teams_settings');
     }
 };
