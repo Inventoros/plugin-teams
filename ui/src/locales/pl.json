@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Kanały",
+        "rules": "Reguły",
+        "log": "Dziennik wysyłek"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Dziennik Teams"
+    },
+    "common": {
+        "add": "Dodaj",
+        "edit": "Edytuj",
+        "delete": "Usuń",
+        "save": "Zapisz",
+        "saving": "Zapisywanie...",
+        "cancel": "Anuluj",
+        "active": "Aktywny",
+        "inactive": "Wyłączony",
+        "never": "Nigdy",
+        "none": "Brak",
+        "confirmDelete": "Usunąć {name}? Tej operacji nie można cofnąć.",
+        "optional": "Opcjonalnie",
+        "turnOn": "Włącz",
+        "turnOff": "Wyłącz",
+        "keepBlank": "Pozostaw puste, aby zachować zapisaną wartość."
+    },
+    "limited": {
+        "title": "Niektóre zdarzenia wymagają nowszej wersji Inventoros",
+        "body": "Ta wersja Inventoros nie zgłasza jeszcze zdarzeń: {events}. Reguły dla nich zostaną zachowane i zaczną działać po aktualizacji."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Wysyłaj zdarzenia Inventoros do kanałów Microsoft Teams. Dodaj kanał, a potem wybierz, co otrzymuje, na karcie Reguły.",
+        "name": "Nazwa",
+        "channels": "Kanały",
+        "channelsHelp": "Każdy kanał to przepływ pracy Teams publikujący na kanale lub czacie, z własnym limitem wysyłania i stanem.",
+        "addChannel": "Dodaj kanał",
+        "editChannel": "Edytuj kanał",
+        "noChannels": "Brak kanałów. Utwórz przepływ pracy w Teams, a potem dodaj tutaj jego adres URL.",
+        "webhookUrl": "Adres URL webhooka przepływu pracy",
+        "webhookUrlHelp": "Adres URL wyzwalacza \"When a Teams webhook request is received\" przepływu pracy. Jest przechowywany w postaci zaszyfrowanej i nie jest ponownie wyświetlany.",
+        "rate": "Wiadomości na minutę",
+        "rateHelp": "Dodatkowe wiadomości czekają na kolejne wolne miejsce. Power Automate spowalnia obciążone przepływy pracy.",
+        "target": "Miejsce docelowe",
+        "health": "Stan",
+        "healthy": "Sprawny",
+        "failing": "Nieudane z rzędu: {count}",
+        "unused": "Jeszcze nieużywany",
+        "lastSuccess": "Ostatnio wysłano {when}",
+        "sendTest": "Wyślij test",
+        "rulesCount": "Reguły",
+        "setup": {
+            "title": "Połącz kanał Teams",
+            "steps": [
+                "W Teams otwórz kanał, wybierz Więcej opcji (...), a następnie Przepływy pracy.",
+                "Wybierz szablon \"Send webhook alerts to a channel\" i dokończ kreator.",
+                "Skopiuj adres URL przepływu pracy wyświetlony przez Teams na końcu.",
+                "Dodaj tutaj kanał, wklej adres URL i wyślij wiadomość testową.",
+                "Dodaj regułę, aby wybrać zdarzenia, które otrzymuje kanał."
+            ],
+            "guide": "Przewodnik krok po kroku"
+        }
+    },
+    "rules": {
+        "title": "Reguły",
+        "description": "Każda reguła wysyła wybrane zdarzenia do jednego kanału, z filtrami, od razu lub jako podsumowanie.",
+        "add": "Dodaj regułę",
+        "edit": "Edytuj regułę",
+        "empty": "Brak reguł. Najpierw dodaj kanał, a potem regułę.",
+        "name": "Nazwa",
+        "channel": "Kanał",
+        "events": "Zdarzenia",
+        "filters": "Filtry",
+        "filtersHelp": "Filtry dotyczą zdarzeń, które zawierają te informacje; pozostałe zdarzenia w regule nie są filtrowane.",
+        "warehouses": "Magazyny",
+        "categories": "Kategorie",
+        "anyWarehouse": "Dowolny magazyn",
+        "anyCategory": "Dowolna kategoria",
+        "minQuantity": "Minimalna ilość",
+        "minQuantityHelp": "Liczba jednostek, na przykład wielkość korekty stanu.",
+        "minValue": "Minimalna wartość",
+        "minValueHelp": "Kwota, na przykład suma zamówienia lub wartość korekty.",
+        "delivery": "Dostarczanie",
+        "digest": "Wysyłka",
+        "digestOff": "Każde zdarzenie od razu",
+        "digestHourly": "Podsumowanie co godzinę",
+        "digestDaily": "Podsumowanie dzienne",
+        "digestHour": "Podsumowanie dzienne o",
+        "quietHours": "Godziny ciszy",
+        "quietHelp": "Zdarzenia w godzinach ciszy są wstrzymywane i wysyłane razem po ich zakończeniu.",
+        "quietFrom": "Od",
+        "quietTo": "Do",
+        "timezone": "Strefa czasowa",
+        "schedule": "Harmonogram",
+        "immediate": "Od razu",
+        "dailyAt": "Codziennie o {hour}",
+        "quietSummary": "cisza od {from} do {to}",
+        "noFilters": "Brak filtrów"
+    },
+    "groups": {
+        "stock": "Stany magazynowe",
+        "orders": "Zamówienia",
+        "purchasing": "Zakupy",
+        "approvals": "Zatwierdzenia",
+        "returns": "Zwroty",
+        "shipping": "Wysyłka",
+        "imports": "Importy"
+    },
+    "events": {
+        "stock": {
+            "low": "Niski stan",
+            "warehouse_low": "Niski stan w magazynie",
+            "variant_low": "Niski stan (wariant)",
+            "out": "Brak na stanie",
+            "adjusted": "Skorygowano stan"
+        },
+        "order": {
+            "created": "Utworzono zamówienie",
+            "approved": "Zatwierdzono zamówienie",
+            "shipped": "Wysłano zamówienie",
+            "cancelled": "Anulowano zamówienie"
+        },
+        "purchase_order": {
+            "sent": "Wysłano zamówienie zakupu",
+            "received": "Przyjęto zamówienie zakupu"
+        },
+        "approval": {
+            "requested": "Poproszono o zatwierdzenie",
+            "decided": "Podjęto decyzję o zatwierdzeniu"
+        },
+        "return": {
+            "requested": "Zgłoszono zwrot"
+        },
+        "shipment": {
+            "delivered": "Dostarczono przesyłkę"
+        },
+        "import": {
+            "finished": "Zakończono import"
+        }
+    },
+    "log": {
+        "title": "Dziennik wysyłek",
+        "description": "Każda wiadomość wysłana do Microsoft Teams, wstrzymana do podsumowania, ponawiana lub nieudana. Nieudane wiadomości można wysłać ponownie.",
+        "all": "Wszystkie",
+        "allChannels": "Wszystkie kanały",
+        "when": "Kiedy",
+        "message": "Wiadomość",
+        "channel": "Kanał",
+        "rule": "Reguła",
+        "status": "Status",
+        "attempts": "Próby",
+        "details": "Szczegóły",
+        "resend": "Wyślij ponownie",
+        "resendAll": "Wyślij ponownie wszystkie nieudane",
+        "empty": "Na razie nic tu nie ma.",
+        "test": "Wiadomość testowa",
+        "digestOf": "Podsumowanie zdarzeń: {count}",
+        "heldUntil": "Wstrzymano do {when}",
+        "nextAttempt": "Kolejna próba {when}",
+        "sentAt": "Wysłano {when}",
+        "previous": "Poprzednia",
+        "next": "Następna",
+        "page": "Strona {current} z {last}"
+    },
+    "status": {
+        "held": "Wstrzymana",
+        "batched": "W podsumowaniu",
+        "pending": "W kolejce",
+        "sending": "Wysyłanie",
+        "retrying": "Ponawianie",
+        "sent": "Wysłana",
+        "dead": "Nieudana"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Zarządzaj Microsoft Teams",
+            "description": "Dodawanie kanałów Teams, wybór reguł kierowania, wysyłanie wiadomości testowych i ponowne wysyłanie nieudanych dostarczeń"
+        },
+        "view_log": {
+            "label": "Wyświetl dziennik wysyłek Microsoft Teams",
+            "description": "Zobacz, które powiadomienia wysłano do Microsoft Teams i dlaczego niektóre się nie powiodły"
+        }
+    }
+}

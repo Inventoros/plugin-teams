@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Canaux",
+        "rules": "Règles",
+        "log": "Journal d'envoi"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Journal Teams"
+    },
+    "common": {
+        "add": "Ajouter",
+        "edit": "Modifier",
+        "delete": "Supprimer",
+        "save": "Enregistrer",
+        "saving": "Enregistrement...",
+        "cancel": "Annuler",
+        "active": "Actif",
+        "inactive": "Désactivé",
+        "never": "Jamais",
+        "none": "Aucun",
+        "confirmDelete": "Supprimer {name} ? Cette action est irréversible.",
+        "optional": "Facultatif",
+        "turnOn": "Activer",
+        "turnOff": "Désactiver",
+        "keepBlank": "Laissez vide pour conserver la valeur enregistrée."
+    },
+    "limited": {
+        "title": "Certains événements nécessitent une version plus récente d'Inventoros",
+        "body": "Cette version d'Inventoros ne signale pas encore {events}. Les règles associées sont conservées et fonctionneront après la mise à jour."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Envoyez les événements Inventoros vers des canaux Microsoft Teams. Ajoutez un canal, puis choisissez ce qu'il reçoit dans l'onglet Règles.",
+        "name": "Nom",
+        "channels": "Canaux",
+        "channelsHelp": "Chaque canal est un workflow Teams qui publie dans un canal ou une conversation, avec sa propre limite d'envoi et son état.",
+        "addChannel": "Ajouter un canal",
+        "editChannel": "Modifier le canal",
+        "noChannels": "Aucun canal pour l'instant. Créez un workflow dans Teams, puis ajoutez son URL ici.",
+        "webhookUrl": "URL du webhook du workflow",
+        "webhookUrlHelp": "L'URL du déclencheur \"When a Teams webhook request is received\" du workflow. Elle est chiffrée et n'est plus jamais affichée.",
+        "rate": "Messages par minute",
+        "rateHelp": "Les messages en trop attendent le prochain créneau libre. Power Automate ralentit les workflows très sollicités.",
+        "target": "Destination",
+        "health": "État",
+        "healthy": "Opérationnel",
+        "failing": "{count} échecs consécutifs",
+        "unused": "Pas encore utilisé",
+        "lastSuccess": "Dernier envoi {when}",
+        "sendTest": "Envoyer un test",
+        "rulesCount": "Règles",
+        "setup": {
+            "title": "Connecter un canal Teams",
+            "steps": [
+                "Dans Teams, ouvrez le canal, choisissez Plus d'options (...) puis Workflows.",
+                "Choisissez le modèle \"Send webhook alerts to a channel\" et terminez l'assistant.",
+                "Copiez l'URL du workflow que Teams affiche à la fin.",
+                "Ajoutez un canal ici, collez l'URL et envoyez un message de test.",
+                "Ajoutez une règle pour choisir les événements que reçoit le canal."
+            ],
+            "guide": "Guide pas à pas"
+        }
+    },
+    "rules": {
+        "title": "Règles",
+        "description": "Chaque règle envoie les événements choisis vers un canal, filtrés, immédiatement ou sous forme de résumé.",
+        "add": "Ajouter une règle",
+        "edit": "Modifier la règle",
+        "empty": "Aucune règle pour l'instant. Ajoutez d'abord un canal, puis une règle.",
+        "name": "Nom",
+        "channel": "Canal",
+        "events": "Événements",
+        "filters": "Filtres",
+        "filtersHelp": "Les filtres s'appliquent aux événements qui contiennent cette information ; les autres événements de la règle ne sont pas filtrés.",
+        "warehouses": "Entrepôts",
+        "categories": "Catégories",
+        "anyWarehouse": "Tous les entrepôts",
+        "anyCategory": "Toutes les catégories",
+        "minQuantity": "Quantité minimale",
+        "minQuantityHelp": "Unités concernées, par exemple l'ampleur d'un ajustement de stock.",
+        "minValue": "Valeur minimale",
+        "minValueHelp": "Montant concerné, par exemple le total d'une commande ou la valeur d'un ajustement.",
+        "delivery": "Envoi",
+        "digest": "Envoyer",
+        "digestOff": "Chaque événement immédiatement",
+        "digestHourly": "Résumé horaire",
+        "digestDaily": "Résumé quotidien",
+        "digestHour": "Résumé quotidien à",
+        "quietHours": "Heures calmes",
+        "quietHelp": "Les événements survenant pendant les heures calmes sont retenus puis envoyés ensemble à leur fin.",
+        "quietFrom": "De",
+        "quietTo": "À",
+        "timezone": "Fuseau horaire",
+        "schedule": "Planification",
+        "immediate": "Immédiatement",
+        "dailyAt": "Tous les jours à {hour}",
+        "quietSummary": "calme de {from} à {to}",
+        "noFilters": "Aucun filtre"
+    },
+    "groups": {
+        "stock": "Stock",
+        "orders": "Commandes",
+        "purchasing": "Achats",
+        "approvals": "Approbations",
+        "returns": "Retours",
+        "shipping": "Expédition",
+        "imports": "Importations"
+    },
+    "events": {
+        "stock": {
+            "low": "Stock faible",
+            "warehouse_low": "Stock faible dans un entrepôt",
+            "variant_low": "Stock faible (variante)",
+            "out": "Rupture de stock",
+            "adjusted": "Stock ajusté"
+        },
+        "order": {
+            "created": "Commande créée",
+            "approved": "Commande approuvée",
+            "shipped": "Commande expédiée",
+            "cancelled": "Commande annulée"
+        },
+        "purchase_order": {
+            "sent": "Bon de commande envoyé",
+            "received": "Bon de commande reçu"
+        },
+        "approval": {
+            "requested": "Approbation demandée",
+            "decided": "Approbation tranchée"
+        },
+        "return": {
+            "requested": "Retour demandé"
+        },
+        "shipment": {
+            "delivered": "Envoi livré"
+        },
+        "import": {
+            "finished": "Importation terminée"
+        }
+    },
+    "log": {
+        "title": "Journal d'envoi",
+        "description": "Chaque message envoyé à Microsoft Teams, mis en attente pour un résumé, réessayé ou en échec. Les messages en échec peuvent être renvoyés.",
+        "all": "Tous",
+        "allChannels": "Tous les canaux",
+        "when": "Date",
+        "message": "Message",
+        "channel": "Canal",
+        "rule": "Règle",
+        "status": "Statut",
+        "attempts": "Tentatives",
+        "details": "Détails",
+        "resend": "Renvoyer",
+        "resendAll": "Renvoyer tous les échecs",
+        "empty": "Rien pour l'instant.",
+        "test": "Message de test",
+        "digestOf": "Résumé de {count} événements",
+        "heldUntil": "Retenu jusqu'à {when}",
+        "nextAttempt": "Prochain essai {when}",
+        "sentAt": "Envoyé {when}",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "page": "Page {current} sur {last}"
+    },
+    "status": {
+        "held": "Retenu",
+        "batched": "Dans un résumé",
+        "pending": "En file d'attente",
+        "sending": "Envoi en cours",
+        "retrying": "Nouvel essai",
+        "sent": "Envoyé",
+        "dead": "Échec"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Gérer Microsoft Teams",
+            "description": "Ajouter des canaux Teams, choisir les règles de routage, envoyer des messages de test et renvoyer les envois en échec"
+        },
+        "view_log": {
+            "label": "Voir le journal des envois Microsoft Teams",
+            "description": "Voir quelles notifications ont été envoyées à Microsoft Teams et pourquoi certaines ont échoué"
+        }
+    }
+}

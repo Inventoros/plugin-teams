@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Kanalen",
+        "rules": "Regels",
+        "log": "Verzendlogboek"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams-logboek"
+    },
+    "common": {
+        "add": "Toevoegen",
+        "edit": "Bewerken",
+        "delete": "Verwijderen",
+        "save": "Opslaan",
+        "saving": "Opslaan...",
+        "cancel": "Annuleren",
+        "active": "Actief",
+        "inactive": "Uit",
+        "never": "Nooit",
+        "none": "Geen",
+        "confirmDelete": "{name} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+        "optional": "Optioneel",
+        "turnOn": "Inschakelen",
+        "turnOff": "Uitschakelen",
+        "keepBlank": "Laat leeg om de opgeslagen waarde te behouden."
+    },
+    "limited": {
+        "title": "Voor sommige gebeurtenissen is een nieuwere Inventoros nodig",
+        "body": "Deze Inventoros meldt {events} nog niet. Regels hiervoor blijven bewaard en werken na de update."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Stuur Inventoros-gebeurtenissen naar Microsoft Teams-kanalen. Voeg een kanaal toe en kies op het tabblad Regels wat het ontvangt.",
+        "name": "Naam",
+        "channels": "Kanalen",
+        "channelsHelp": "Elk kanaal is een Teams-werkstroom die in een kanaal of chat plaatst, met een eigen verzendlimiet en status.",
+        "addChannel": "Kanaal toevoegen",
+        "editChannel": "Kanaal bewerken",
+        "noChannels": "Nog geen kanaal. Maak een werkstroom in Teams en voeg hier de URL toe.",
+        "webhookUrl": "Webhook-URL van de werkstroom",
+        "webhookUrlHelp": "De URL van de trigger \"When a Teams webhook request is received\" van de werkstroom. Deze wordt versleuteld opgeslagen en nooit meer getoond.",
+        "rate": "Berichten per minuut",
+        "rateHelp": "Extra berichten wachten op het volgende vrije moment. Power Automate vertraagt drukke werkstromen.",
+        "target": "Bestemming",
+        "health": "Status",
+        "healthy": "In orde",
+        "failing": "{count} keer achter elkaar mislukt",
+        "unused": "Nog niet gebruikt",
+        "lastSuccess": "Laatst verzonden {when}",
+        "sendTest": "Test verzenden",
+        "rulesCount": "Regels",
+        "setup": {
+            "title": "Een Teams-kanaal koppelen",
+            "steps": [
+                "Open in Teams het kanaal, kies Meer opties (...) en daarna Werkstromen.",
+                "Kies de sjabloon \"Send webhook alerts to a channel\" en rond de wizard af.",
+                "Kopieer de werkstroom-URL die Teams aan het einde toont.",
+                "Voeg hier een kanaal toe, plak de URL en stuur een testbericht.",
+                "Voeg een regel toe om te kiezen welke gebeurtenissen het kanaal ontvangt."
+            ],
+            "guide": "Stapsgewijze handleiding"
+        }
+    },
+    "rules": {
+        "title": "Regels",
+        "description": "Elke regel stuurt de gekozen gebeurtenissen gefilterd naar een kanaal, direct of als samenvatting.",
+        "add": "Regel toevoegen",
+        "edit": "Regel bewerken",
+        "empty": "Nog geen regels. Voeg eerst een kanaal toe en daarna een regel.",
+        "name": "Naam",
+        "channel": "Kanaal",
+        "events": "Gebeurtenissen",
+        "filters": "Filters",
+        "filtersHelp": "Filters gelden voor gebeurtenissen die die informatie bevatten; andere gebeurtenissen in de regel worden niet gefilterd.",
+        "warehouses": "Magazijnen",
+        "categories": "Categorieën",
+        "anyWarehouse": "Elk magazijn",
+        "anyCategory": "Elke categorie",
+        "minQuantity": "Minimale hoeveelheid",
+        "minQuantityHelp": "Betrokken eenheden, bijvoorbeeld de omvang van een voorraadcorrectie.",
+        "minValue": "Minimale waarde",
+        "minValueHelp": "Betrokken bedrag, bijvoorbeeld een ordertotaal of de waarde van een correctie.",
+        "delivery": "Bezorging",
+        "digest": "Verzenden",
+        "digestOff": "Elke gebeurtenis direct",
+        "digestHourly": "Samenvatting per uur",
+        "digestDaily": "Dagelijkse samenvatting",
+        "digestHour": "Dagelijkse samenvatting om",
+        "quietHours": "Stille uren",
+        "quietHelp": "Gebeurtenissen tijdens stille uren worden vastgehouden en samen verzonden wanneer die voorbij zijn.",
+        "quietFrom": "Van",
+        "quietTo": "Tot",
+        "timezone": "Tijdzone",
+        "schedule": "Planning",
+        "immediate": "Direct",
+        "dailyAt": "Dagelijks om {hour}",
+        "quietSummary": "stil van {from} tot {to}",
+        "noFilters": "Geen filters"
+    },
+    "groups": {
+        "stock": "Voorraad",
+        "orders": "Orders",
+        "purchasing": "Inkoop",
+        "approvals": "Goedkeuringen",
+        "returns": "Retouren",
+        "shipping": "Verzending",
+        "imports": "Importen"
+    },
+    "events": {
+        "stock": {
+            "low": "Lage voorraad",
+            "warehouse_low": "Lage voorraad in een magazijn",
+            "variant_low": "Lage voorraad (variant)",
+            "out": "Niet op voorraad",
+            "adjusted": "Voorraad gecorrigeerd"
+        },
+        "order": {
+            "created": "Order aangemaakt",
+            "approved": "Order goedgekeurd",
+            "shipped": "Order verzonden",
+            "cancelled": "Order geannuleerd"
+        },
+        "purchase_order": {
+            "sent": "Inkooporder verzonden",
+            "received": "Inkooporder ontvangen"
+        },
+        "approval": {
+            "requested": "Goedkeuring aangevraagd",
+            "decided": "Goedkeuring beoordeeld"
+        },
+        "return": {
+            "requested": "Retour aangevraagd"
+        },
+        "shipment": {
+            "delivered": "Zending bezorgd"
+        },
+        "import": {
+            "finished": "Import voltooid"
+        }
+    },
+    "log": {
+        "title": "Verzendlogboek",
+        "description": "Elk bericht dat naar Microsoft Teams is verstuurd, voor een overzicht is vastgehouden, opnieuw is geprobeerd of is mislukt. Mislukte berichten kunnen opnieuw worden verstuurd.",
+        "all": "Alle",
+        "allChannels": "Alle kanalen",
+        "when": "Wanneer",
+        "message": "Bericht",
+        "channel": "Kanaal",
+        "rule": "Regel",
+        "status": "Status",
+        "attempts": "Pogingen",
+        "details": "Details",
+        "resend": "Opnieuw verzenden",
+        "resendAll": "Alle mislukte opnieuw verzenden",
+        "empty": "Hier staat nog niets.",
+        "test": "Testbericht",
+        "digestOf": "Samenvatting van {count} gebeurtenissen",
+        "heldUntil": "Vastgehouden tot {when}",
+        "nextAttempt": "Volgende poging {when}",
+        "sentAt": "Verzonden {when}",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "page": "Pagina {current} van {last}"
+    },
+    "status": {
+        "held": "Vastgehouden",
+        "batched": "In een samenvatting",
+        "pending": "In wachtrij",
+        "sending": "Bezig met verzenden",
+        "retrying": "Opnieuw proberen",
+        "sent": "Verzonden",
+        "dead": "Mislukt"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Microsoft Teams beheren",
+            "description": "Teams-kanalen toevoegen, routeringsregels kiezen, testberichten versturen en mislukte verzendingen opnieuw versturen"
+        },
+        "view_log": {
+            "label": "Verzendlogboek van Microsoft Teams bekijken",
+            "description": "Zien welke meldingen naar Microsoft Teams zijn verstuurd en waarom sommige mislukten"
+        }
+    }
+}

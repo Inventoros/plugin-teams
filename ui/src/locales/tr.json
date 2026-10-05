@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Kanallar",
+        "rules": "Kurallar",
+        "log": "Gönderim günlüğü"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams günlüğü"
+    },
+    "common": {
+        "add": "Ekle",
+        "edit": "Düzenle",
+        "delete": "Sil",
+        "save": "Kaydet",
+        "saving": "Kaydediliyor...",
+        "cancel": "İptal",
+        "active": "Etkin",
+        "inactive": "Kapalı",
+        "never": "Hiçbir zaman",
+        "none": "Yok",
+        "confirmDelete": "{name} silinsin mi? Bu işlem geri alınamaz.",
+        "optional": "İsteğe bağlı",
+        "turnOn": "Aç",
+        "turnOff": "Kapat",
+        "keepBlank": "Kayıtlı değeri korumak için boş bırakın."
+    },
+    "limited": {
+        "title": "Bazı olaylar daha yeni bir Inventoros sürümü gerektiriyor",
+        "body": "Bu Inventoros henüz şu olayları bildirmiyor: {events}. Bunlara ait kurallar korunur ve güncellemeden sonra çalışmaya başlar."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Inventoros olaylarını Microsoft Teams kanallarına gönderin. Bir kanal ekleyin, ardından Kurallar sekmesinde ne alacağını seçin.",
+        "name": "Ad",
+        "channels": "Kanallar",
+        "channelsHelp": "Her kanal, bir kanala veya sohbete gönderi yapan bir Teams iş akışıdır; kendi gönderim sınırı ve durumu vardır.",
+        "addChannel": "Kanal ekle",
+        "editChannel": "Kanalı düzenle",
+        "noChannels": "Henüz kanal yok. Teams'te bir iş akışı oluşturun, ardından URL'sini buraya ekleyin.",
+        "webhookUrl": "İş akışı webhook URL'si",
+        "webhookUrlHelp": "İş akışının \"When a Teams webhook request is received\" tetikleyicisinin URL'si. Şifreli olarak saklanır ve bir daha gösterilmez.",
+        "rate": "Dakikadaki mesaj sayısı",
+        "rateHelp": "Fazla mesajlar bir sonraki boş yeri bekler. Power Automate yoğun iş akışlarını yavaşlatır.",
+        "target": "Hedef",
+        "health": "Durum",
+        "healthy": "Sorunsuz",
+        "failing": "Art arda {count} başarısız",
+        "unused": "Henüz kullanılmadı",
+        "lastSuccess": "Son gönderim {when}",
+        "sendTest": "Test gönder",
+        "rulesCount": "Kurallar",
+        "setup": {
+            "title": "Bir Teams kanalı bağlayın",
+            "steps": [
+                "Teams'te kanalı açın, Diğer seçenekler (...) ve ardından İş akışları'nı seçin.",
+                "\"Send webhook alerts to a channel\" şablonunu seçin ve sihirbazı tamamlayın.",
+                "Teams'in sonunda gösterdiği iş akışı URL'sini kopyalayın.",
+                "Burada bir kanal ekleyin, URL'yi yapıştırın ve bir test mesajı gönderin.",
+                "Kanalın hangi olayları alacağını seçmek için bir kural ekleyin."
+            ],
+            "guide": "Adım adım kılavuz"
+        }
+    },
+    "rules": {
+        "title": "Kurallar",
+        "description": "Her kural, seçtiğiniz olayları filtreleyerek tek bir kanala hemen ya da özet olarak gönderir.",
+        "add": "Kural ekle",
+        "edit": "Kuralı düzenle",
+        "empty": "Henüz kural yok. Önce bir kanal, ardından bir kural ekleyin.",
+        "name": "Ad",
+        "channel": "Kanal",
+        "events": "Olaylar",
+        "filters": "Filtreler",
+        "filtersHelp": "Filtreler yalnızca o bilgiyi içeren olaylara uygulanır; kuraldaki diğer olaylar filtrelenmez.",
+        "warehouses": "Depolar",
+        "categories": "Kategoriler",
+        "anyWarehouse": "Tüm depolar",
+        "anyCategory": "Tüm kategoriler",
+        "minQuantity": "Minimum miktar",
+        "minQuantityHelp": "İlgili birim sayısı, örneğin bir stok düzeltmesinin büyüklüğü.",
+        "minValue": "Minimum değer",
+        "minValueHelp": "İlgili tutar, örneğin bir sipariş toplamı veya bir düzeltmenin değeri.",
+        "delivery": "Gönderim",
+        "digest": "Gönder",
+        "digestOff": "Her olayı hemen",
+        "digestHourly": "Saatlik özet",
+        "digestDaily": "Günlük özet",
+        "digestHour": "Günlük özet saati",
+        "quietHours": "Sessiz saatler",
+        "quietHelp": "Sessiz saatlerdeki olaylar bekletilir ve sessiz saatler bitince birlikte gönderilir.",
+        "quietFrom": "Başlangıç",
+        "quietTo": "Bitiş",
+        "timezone": "Saat dilimi",
+        "schedule": "Zamanlama",
+        "immediate": "Hemen",
+        "dailyAt": "Her gün {hour}",
+        "quietSummary": "sessiz {from} - {to}",
+        "noFilters": "Filtre yok"
+    },
+    "groups": {
+        "stock": "Stok",
+        "orders": "Siparişler",
+        "purchasing": "Satın alma",
+        "approvals": "Onaylar",
+        "returns": "İadeler",
+        "shipping": "Sevkiyat",
+        "imports": "İçe aktarmalar"
+    },
+    "events": {
+        "stock": {
+            "low": "Düşük stok",
+            "warehouse_low": "Bir depoda düşük stok",
+            "variant_low": "Düşük stok (varyant)",
+            "out": "Stokta yok",
+            "adjusted": "Stok düzeltildi"
+        },
+        "order": {
+            "created": "Sipariş oluşturuldu",
+            "approved": "Sipariş onaylandı",
+            "shipped": "Sipariş gönderildi",
+            "cancelled": "Sipariş iptal edildi"
+        },
+        "purchase_order": {
+            "sent": "Satın alma siparişi gönderildi",
+            "received": "Satın alma siparişi teslim alındı"
+        },
+        "approval": {
+            "requested": "Onay istendi",
+            "decided": "Onay sonuçlandı"
+        },
+        "return": {
+            "requested": "İade istendi"
+        },
+        "shipment": {
+            "delivered": "Gönderi teslim edildi"
+        },
+        "import": {
+            "finished": "İçe aktarma tamamlandı"
+        }
+    },
+    "log": {
+        "title": "Gönderim günlüğü",
+        "description": "Microsoft Teams'e gönderilen, özet için bekletilen, yeniden denenen veya başarısız olan her mesaj. Başarısız mesajlar yeniden gönderilebilir.",
+        "all": "Tümü",
+        "allChannels": "Tüm kanallar",
+        "when": "Zaman",
+        "message": "Mesaj",
+        "channel": "Kanal",
+        "rule": "Kural",
+        "status": "Durum",
+        "attempts": "Deneme",
+        "details": "Ayrıntılar",
+        "resend": "Yeniden gönder",
+        "resendAll": "Başarısız olanların tümünü yeniden gönder",
+        "empty": "Burada henüz bir şey yok.",
+        "test": "Test mesajı",
+        "digestOf": "{count} olayın özeti",
+        "heldUntil": "{when} tarihine kadar bekletiliyor",
+        "nextAttempt": "Sonraki deneme {when}",
+        "sentAt": "Gönderildi {when}",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "page": "Sayfa {current} / {last}"
+    },
+    "status": {
+        "held": "Bekletiliyor",
+        "batched": "Özette",
+        "pending": "Sırada",
+        "sending": "Gönderiliyor",
+        "retrying": "Yeniden deneniyor",
+        "sent": "Gönderildi",
+        "dead": "Başarısız"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Microsoft Teams'i yönet",
+            "description": "Teams kanalları ekleme, yönlendirme kuralları seçme, test mesajları gönderme ve başarısız teslimleri yeniden gönderme"
+        },
+        "view_log": {
+            "label": "Microsoft Teams teslim günlüğünü görüntüle",
+            "description": "Microsoft Teams'e hangi bildirimlerin gönderildiğini ve neden başarısız olduklarını görme"
+        }
+    }
+}

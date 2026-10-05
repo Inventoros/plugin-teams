@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Kanäle",
+        "rules": "Regeln",
+        "log": "Zustellprotokoll"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams-Protokoll"
+    },
+    "common": {
+        "add": "Hinzufügen",
+        "edit": "Bearbeiten",
+        "delete": "Löschen",
+        "save": "Speichern",
+        "saving": "Wird gespeichert...",
+        "cancel": "Abbrechen",
+        "active": "Aktiv",
+        "inactive": "Aus",
+        "never": "Nie",
+        "none": "Keine",
+        "confirmDelete": "{name} löschen? Dies kann nicht rückgängig gemacht werden.",
+        "optional": "Optional",
+        "turnOn": "Einschalten",
+        "turnOff": "Ausschalten",
+        "keepBlank": "Leer lassen, um den gespeicherten Wert zu behalten."
+    },
+    "limited": {
+        "title": "Einige Ereignisse erfordern eine neuere Inventoros-Version",
+        "body": "Diese Inventoros-Version meldet {events} noch nicht. Regeln dafür bleiben erhalten und funktionieren nach dem Update."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Senden Sie Inventoros-Ereignisse an Microsoft Teams-Kanäle. Fügen Sie einen Kanal hinzu und wählen Sie dann auf der Registerkarte Regeln aus, was er erhält.",
+        "name": "Name",
+        "channels": "Kanäle",
+        "channelsHelp": "Jeder Kanal ist ein Teams-Workflow, der in einem Kanal oder Chat postet, mit eigenem Sendelimit und Zustand.",
+        "addChannel": "Kanal hinzufügen",
+        "editChannel": "Kanal bearbeiten",
+        "noChannels": "Noch kein Kanal. Erstellen Sie einen Workflow in Teams und fügen Sie dann hier seine URL hinzu.",
+        "webhookUrl": "Webhook-URL des Workflows",
+        "webhookUrlHelp": "Die URL des Triggers \"When a Teams webhook request is received\" des Workflows. Sie wird verschlüsselt gespeichert und nie wieder angezeigt.",
+        "rate": "Nachrichten pro Minute",
+        "rateHelp": "Weitere Nachrichten warten auf den nächsten freien Platz. Power Automate bremst stark ausgelastete Workflows.",
+        "target": "Ziel",
+        "health": "Zustand",
+        "healthy": "In Ordnung",
+        "failing": "{count} Fehler in Folge",
+        "unused": "Noch nicht verwendet",
+        "lastSuccess": "Zuletzt gesendet {when}",
+        "sendTest": "Test senden",
+        "rulesCount": "Regeln",
+        "setup": {
+            "title": "Teams-Kanal verbinden",
+            "steps": [
+                "Öffnen Sie in Teams den Kanal, wählen Sie Weitere Optionen (...) und dann Workflows.",
+                "Wählen Sie die Vorlage \"Send webhook alerts to a channel\" und schließen Sie den Assistenten ab.",
+                "Kopieren Sie die Workflow-URL, die Teams am Ende anzeigt.",
+                "Fügen Sie hier einen Kanal hinzu, fügen Sie die URL ein und senden Sie eine Testnachricht.",
+                "Fügen Sie eine Regel hinzu, um festzulegen, welche Ereignisse der Kanal erhält."
+            ],
+            "guide": "Schritt-für-Schritt-Anleitung"
+        }
+    },
+    "rules": {
+        "title": "Regeln",
+        "description": "Jede Regel sendet die gewählten Ereignisse gefiltert an einen Kanal, sofort oder als Zusammenfassung.",
+        "add": "Regel hinzufügen",
+        "edit": "Regel bearbeiten",
+        "empty": "Noch keine Regeln. Fügen Sie zuerst einen Kanal und dann eine Regel hinzu.",
+        "name": "Name",
+        "channel": "Kanal",
+        "events": "Ereignisse",
+        "filters": "Filter",
+        "filtersHelp": "Filter gelten für Ereignisse, die diese Information enthalten. Andere Ereignisse der Regel werden nicht gefiltert.",
+        "warehouses": "Lager",
+        "categories": "Kategorien",
+        "anyWarehouse": "Alle Lager",
+        "anyCategory": "Alle Kategorien",
+        "minQuantity": "Mindestmenge",
+        "minQuantityHelp": "Betroffene Einheiten, zum Beispiel der Umfang einer Bestandskorrektur.",
+        "minValue": "Mindestwert",
+        "minValueHelp": "Betroffener Geldbetrag, zum Beispiel eine Auftragssumme oder der Wert einer Korrektur.",
+        "delivery": "Zustellung",
+        "digest": "Senden",
+        "digestOff": "Jedes Ereignis sofort",
+        "digestHourly": "Stündliche Zusammenfassung",
+        "digestDaily": "Tägliche Zusammenfassung",
+        "digestHour": "Tägliche Zusammenfassung um",
+        "quietHours": "Ruhezeiten",
+        "quietHelp": "Ereignisse während der Ruhezeiten werden zurückgehalten und nach deren Ende gesammelt gesendet.",
+        "quietFrom": "Von",
+        "quietTo": "Bis",
+        "timezone": "Zeitzone",
+        "schedule": "Zeitplan",
+        "immediate": "Sofort",
+        "dailyAt": "Täglich um {hour}",
+        "quietSummary": "Ruhezeit {from} bis {to}",
+        "noFilters": "Keine Filter"
+    },
+    "groups": {
+        "stock": "Bestand",
+        "orders": "Aufträge",
+        "purchasing": "Einkauf",
+        "approvals": "Genehmigungen",
+        "returns": "Retouren",
+        "shipping": "Versand",
+        "imports": "Importe"
+    },
+    "events": {
+        "stock": {
+            "low": "Niedriger Bestand",
+            "warehouse_low": "Niedriger Bestand in einem Lager",
+            "variant_low": "Niedriger Bestand (Variante)",
+            "out": "Nicht vorrätig",
+            "adjusted": "Bestand korrigiert"
+        },
+        "order": {
+            "created": "Auftrag erstellt",
+            "approved": "Auftrag genehmigt",
+            "shipped": "Auftrag versendet",
+            "cancelled": "Auftrag storniert"
+        },
+        "purchase_order": {
+            "sent": "Bestellung gesendet",
+            "received": "Bestellung eingegangen"
+        },
+        "approval": {
+            "requested": "Genehmigung angefordert",
+            "decided": "Genehmigung entschieden"
+        },
+        "return": {
+            "requested": "Retoure angefordert"
+        },
+        "shipment": {
+            "delivered": "Sendung zugestellt"
+        },
+        "import": {
+            "finished": "Import abgeschlossen"
+        }
+    },
+    "log": {
+        "title": "Zustellprotokoll",
+        "description": "Jede Nachricht, die an Microsoft Teams gesendet, für eine Zusammenfassung zurückgehalten, erneut versucht wurde oder fehlgeschlagen ist. Fehlgeschlagene Nachrichten können erneut gesendet werden.",
+        "all": "Alle",
+        "allChannels": "Alle Kanäle",
+        "when": "Zeitpunkt",
+        "message": "Nachricht",
+        "channel": "Kanal",
+        "rule": "Regel",
+        "status": "Status",
+        "attempts": "Versuche",
+        "details": "Details",
+        "resend": "Erneut senden",
+        "resendAll": "Alle fehlgeschlagenen erneut senden",
+        "empty": "Noch keine Einträge.",
+        "test": "Testnachricht",
+        "digestOf": "Zusammenfassung von {count} Ereignissen",
+        "heldUntil": "Zurückgehalten bis {when}",
+        "nextAttempt": "Nächster Versuch {when}",
+        "sentAt": "Gesendet {when}",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {current} von {last}"
+    },
+    "status": {
+        "held": "Zurückgehalten",
+        "batched": "In Zusammenfassung",
+        "pending": "In Warteschlange",
+        "sending": "Wird gesendet",
+        "retrying": "Neuer Versuch",
+        "sent": "Gesendet",
+        "dead": "Fehlgeschlagen"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Microsoft Teams verwalten",
+            "description": "Teams-Kanäle hinzufügen, Routing-Regeln wählen, Testnachrichten senden und fehlgeschlagene Zustellungen erneut senden"
+        },
+        "view_log": {
+            "label": "Zustellprotokoll von Microsoft Teams anzeigen",
+            "description": "Sehen, welche Benachrichtigungen an Microsoft Teams gesendet wurden und warum welche fehlgeschlagen sind"
+        }
+    }
+}

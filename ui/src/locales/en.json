@@ -1,14 +1,185 @@
 {
+    "nav": {
+        "channels": "Channels",
+        "rules": "Rules",
+        "log": "Delivery log"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams log"
+    },
+    "common": {
+        "add": "Add",
+        "edit": "Edit",
+        "delete": "Delete",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "active": "Active",
+        "inactive": "Off",
+        "never": "Never",
+        "none": "None",
+        "confirmDelete": "Delete {name}? This cannot be undone.",
+        "optional": "Optional",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
+        "keepBlank": "Leave blank to keep the saved value."
+    },
+    "limited": {
+        "title": "Some events need a newer Inventoros",
+        "body": "This Inventoros does not announce {events} yet. Rules for them are kept and start working after the update."
+    },
     "settings": {
         "title": "Microsoft Teams",
-        "description": "Settings of the Microsoft Teams plugin for your organization.",
-        "greeting": "Greeting",
-        "greetingHelp": "Shown at the top of this page.",
-        "logLowStock": "Log low-stock alerts",
-        "logLowStockHelp": "Adds a line to the activity log when a product drops to its minimum stock.",
-        "save": "Save settings",
-        "saving": "Saving...",
-        "activity": "Recent activity",
-        "noActivity": "Nothing has happened yet."
+        "description": "Send Inventoros events to Microsoft Teams channels. Add a channel, then choose what it receives on the Rules tab.",
+        "name": "Name",
+        "channels": "Channels",
+        "channelsHelp": "Each channel is a Teams workflow that posts to a channel or chat, with its own send rate limit and health.",
+        "addChannel": "Add channel",
+        "editChannel": "Edit channel",
+        "noChannels": "No channel yet. Create a workflow in Teams, then add its URL here.",
+        "webhookUrl": "Workflow webhook URL",
+        "webhookUrlHelp": "The URL of the workflow's \"When a Teams webhook request is received\" trigger. It is stored encrypted and never shown again.",
+        "rate": "Messages per minute",
+        "rateHelp": "Extra messages wait for the next free slot. Power Automate slows down busy workflows.",
+        "target": "Destination",
+        "health": "Health",
+        "healthy": "Healthy",
+        "failing": "{count} failed in a row",
+        "unused": "Not used yet",
+        "lastSuccess": "Last sent {when}",
+        "sendTest": "Send test",
+        "rulesCount": "Rules",
+        "setup": {
+            "title": "Connect a Teams channel",
+            "steps": [
+                "In Teams, open the channel, choose More options (...) and then Workflows.",
+                "Pick the template \"Send webhook alerts to a channel\" and finish the wizard.",
+                "Copy the workflow URL that Teams shows at the end.",
+                "Add a channel here, paste the URL and send a test message.",
+                "Add a rule to choose which events the channel receives."
+            ],
+            "guide": "Step-by-step guide"
+        }
+    },
+    "rules": {
+        "title": "Rules",
+        "description": "Each rule sends the events you choose to one channel, filtered, at once or as a digest.",
+        "add": "Add rule",
+        "edit": "Edit rule",
+        "empty": "No rules yet. Add a channel first, then a rule.",
+        "name": "Name",
+        "channel": "Channel",
+        "events": "Events",
+        "filters": "Filters",
+        "filtersHelp": "Filters apply to the events that carry that information; other events in the rule are not filtered.",
+        "warehouses": "Warehouses",
+        "categories": "Categories",
+        "anyWarehouse": "Any warehouse",
+        "anyCategory": "Any category",
+        "minQuantity": "Minimum quantity",
+        "minQuantityHelp": "Units involved, for example the size of a stock adjustment.",
+        "minValue": "Minimum value",
+        "minValueHelp": "Money involved, for example an order total or an adjustment's value.",
+        "delivery": "Delivery",
+        "digest": "Send",
+        "digestOff": "Each event at once",
+        "digestHourly": "Hourly digest",
+        "digestDaily": "Daily digest",
+        "digestHour": "Daily digest at",
+        "quietHours": "Quiet hours",
+        "quietHelp": "Events during quiet hours are held and sent together when they end.",
+        "quietFrom": "From",
+        "quietTo": "To",
+        "timezone": "Time zone",
+        "schedule": "Schedule",
+        "immediate": "At once",
+        "dailyAt": "Daily at {hour}",
+        "quietSummary": "quiet {from} to {to}",
+        "noFilters": "No filters"
+    },
+    "groups": {
+        "stock": "Stock",
+        "orders": "Orders",
+        "purchasing": "Purchasing",
+        "approvals": "Approvals",
+        "returns": "Returns",
+        "shipping": "Shipping",
+        "imports": "Imports"
+    },
+    "events": {
+        "stock": {
+            "low": "Low stock",
+            "warehouse_low": "Low stock in a warehouse",
+            "variant_low": "Low stock (variant)",
+            "out": "Out of stock",
+            "adjusted": "Stock adjusted"
+        },
+        "order": {
+            "created": "Order created",
+            "approved": "Order approved",
+            "shipped": "Order shipped",
+            "cancelled": "Order cancelled"
+        },
+        "purchase_order": {
+            "sent": "Purchase order sent",
+            "received": "Purchase order received"
+        },
+        "approval": {
+            "requested": "Approval requested",
+            "decided": "Approval decided"
+        },
+        "return": {
+            "requested": "Return requested"
+        },
+        "shipment": {
+            "delivered": "Shipment delivered"
+        },
+        "import": {
+            "finished": "Import finished"
+        }
+    },
+    "log": {
+        "title": "Delivery log",
+        "description": "Every message sent to Microsoft Teams, held for a digest, retried or failed. Failed messages can be sent again.",
+        "all": "All",
+        "allChannels": "All channels",
+        "when": "When",
+        "message": "Message",
+        "channel": "Channel",
+        "rule": "Rule",
+        "status": "Status",
+        "attempts": "Attempts",
+        "details": "Details",
+        "resend": "Resend",
+        "resendAll": "Resend all failed",
+        "empty": "Nothing here yet.",
+        "test": "Test message",
+        "digestOf": "Digest of {count} events",
+        "heldUntil": "Held until {when}",
+        "nextAttempt": "Next try {when}",
+        "sentAt": "Sent {when}",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {current} of {last}"
+    },
+    "status": {
+        "held": "Held",
+        "batched": "In a digest",
+        "pending": "Queued",
+        "sending": "Sending",
+        "retrying": "Retrying",
+        "sent": "Sent",
+        "dead": "Failed"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Manage Microsoft Teams",
+            "description": "Add Teams channels, choose routing rules, send test messages and resend failed deliveries"
+        },
+        "view_log": {
+            "label": "View the Microsoft Teams delivery log",
+            "description": "See which notifications were sent to Microsoft Teams and why any failed"
+        }
     }
 }

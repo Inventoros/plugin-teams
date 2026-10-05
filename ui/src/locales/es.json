@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "Canales",
+        "rules": "Reglas",
+        "log": "Registro de envíos"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Registro de Teams"
+    },
+    "common": {
+        "add": "Añadir",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "cancel": "Cancelar",
+        "active": "Activo",
+        "inactive": "Desactivado",
+        "never": "Nunca",
+        "none": "Ninguno",
+        "confirmDelete": "¿Eliminar {name}? Esta acción no se puede deshacer.",
+        "optional": "Opcional",
+        "turnOn": "Activar",
+        "turnOff": "Desactivar",
+        "keepBlank": "Déjelo en blanco para conservar el valor guardado."
+    },
+    "limited": {
+        "title": "Algunos eventos requieren una versión más reciente de Inventoros",
+        "body": "Esta versión de Inventoros aún no notifica {events}. Las reglas para ellos se conservan y empezarán a funcionar tras la actualización."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Envía eventos de Inventoros a canales de Microsoft Teams. Agrega un canal y luego elige lo que recibe en la pestaña Reglas.",
+        "name": "Nombre",
+        "channels": "Canales",
+        "channelsHelp": "Cada canal es un flujo de trabajo de Teams que publica en un canal o chat, con su propio límite de envío y estado.",
+        "addChannel": "Añadir canal",
+        "editChannel": "Editar canal",
+        "noChannels": "Aún no hay canales. Crea un flujo de trabajo en Teams y luego agrega aquí su URL.",
+        "webhookUrl": "URL del webhook del flujo de trabajo",
+        "webhookUrlHelp": "La URL del desencadenador \"When a Teams webhook request is received\" del flujo de trabajo. Se guarda cifrada y no se vuelve a mostrar.",
+        "rate": "Mensajes por minuto",
+        "rateHelp": "Los mensajes adicionales esperan al siguiente hueco libre. Power Automate ralentiza los flujos de trabajo muy ocupados.",
+        "target": "Destino",
+        "health": "Estado",
+        "healthy": "Correcto",
+        "failing": "{count} fallos seguidos",
+        "unused": "Aún sin usar",
+        "lastSuccess": "Último envío {when}",
+        "sendTest": "Enviar prueba",
+        "rulesCount": "Reglas",
+        "setup": {
+            "title": "Conectar un canal de Teams",
+            "steps": [
+                "En Teams, abre el canal, elige Más opciones (...) y luego Flujos de trabajo.",
+                "Elige la plantilla \"Send webhook alerts to a channel\" y completa el asistente.",
+                "Copia la URL del flujo de trabajo que Teams muestra al final.",
+                "Agrega un canal aquí, pega la URL y envía un mensaje de prueba.",
+                "Agrega una regla para elegir qué eventos recibe el canal."
+            ],
+            "guide": "Guía paso a paso"
+        }
+    },
+    "rules": {
+        "title": "Reglas",
+        "description": "Cada regla envía los eventos que elija a un canal, filtrados, al momento o como resumen.",
+        "add": "Añadir regla",
+        "edit": "Editar regla",
+        "empty": "Aún no hay reglas. Añada primero un canal y luego una regla.",
+        "name": "Nombre",
+        "channel": "Canal",
+        "events": "Eventos",
+        "filters": "Filtros",
+        "filtersHelp": "Los filtros se aplican a los eventos que incluyen esa información; los demás eventos de la regla no se filtran.",
+        "warehouses": "Almacenes",
+        "categories": "Categorías",
+        "anyWarehouse": "Cualquier almacén",
+        "anyCategory": "Cualquier categoría",
+        "minQuantity": "Cantidad mínima",
+        "minQuantityHelp": "Unidades implicadas, por ejemplo el tamaño de un ajuste de stock.",
+        "minValue": "Valor mínimo",
+        "minValueHelp": "Importe implicado, por ejemplo el total de un pedido o el valor de un ajuste.",
+        "delivery": "Envío",
+        "digest": "Enviar",
+        "digestOff": "Cada evento al momento",
+        "digestHourly": "Resumen cada hora",
+        "digestDaily": "Resumen diario",
+        "digestHour": "Resumen diario a las",
+        "quietHours": "Horas de silencio",
+        "quietHelp": "Los eventos durante las horas de silencio se retienen y se envían juntos cuando terminan.",
+        "quietFrom": "Desde",
+        "quietTo": "Hasta",
+        "timezone": "Zona horaria",
+        "schedule": "Programación",
+        "immediate": "Al momento",
+        "dailyAt": "Diario a las {hour}",
+        "quietSummary": "silencio de {from} a {to}",
+        "noFilters": "Sin filtros"
+    },
+    "groups": {
+        "stock": "Stock",
+        "orders": "Pedidos",
+        "purchasing": "Compras",
+        "approvals": "Aprobaciones",
+        "returns": "Devoluciones",
+        "shipping": "Envíos",
+        "imports": "Importaciones"
+    },
+    "events": {
+        "stock": {
+            "low": "Stock bajo",
+            "warehouse_low": "Stock bajo en un almacén",
+            "variant_low": "Stock bajo (variante)",
+            "out": "Sin stock",
+            "adjusted": "Stock ajustado"
+        },
+        "order": {
+            "created": "Pedido creado",
+            "approved": "Pedido aprobado",
+            "shipped": "Pedido enviado",
+            "cancelled": "Pedido cancelado"
+        },
+        "purchase_order": {
+            "sent": "Orden de compra enviada",
+            "received": "Orden de compra recibida"
+        },
+        "approval": {
+            "requested": "Aprobación solicitada",
+            "decided": "Aprobación resuelta"
+        },
+        "return": {
+            "requested": "Devolución solicitada"
+        },
+        "shipment": {
+            "delivered": "Envío entregado"
+        },
+        "import": {
+            "finished": "Importación finalizada"
+        }
+    },
+    "log": {
+        "title": "Registro de envíos",
+        "description": "Cada mensaje enviado a Microsoft Teams, retenido para un resumen, reintentado o fallido. Los mensajes fallidos se pueden volver a enviar.",
+        "all": "Todos",
+        "allChannels": "Todos los canales",
+        "when": "Cuándo",
+        "message": "Mensaje",
+        "channel": "Canal",
+        "rule": "Regla",
+        "status": "Estado",
+        "attempts": "Intentos",
+        "details": "Detalles",
+        "resend": "Reenviar",
+        "resendAll": "Reenviar todos los fallidos",
+        "empty": "Aún no hay nada.",
+        "test": "Mensaje de prueba",
+        "digestOf": "Resumen de {count} eventos",
+        "heldUntil": "Retenido hasta {when}",
+        "nextAttempt": "Próximo intento {when}",
+        "sentAt": "Enviado {when}",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {current} de {last}"
+    },
+    "status": {
+        "held": "Retenido",
+        "batched": "En un resumen",
+        "pending": "En cola",
+        "sending": "Enviando",
+        "retrying": "Reintentando",
+        "sent": "Enviado",
+        "dead": "Fallido"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Administrar Microsoft Teams",
+            "description": "Agregar canales de Teams, elegir reglas de enrutamiento, enviar mensajes de prueba y reenviar entregas fallidas"
+        },
+        "view_log": {
+            "label": "Ver el registro de entregas de Microsoft Teams",
+            "description": "Ver qué notificaciones se enviaron a Microsoft Teams y por qué fallaron"
+        }
+    }
+}

@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "القنوات",
+        "rules": "القواعد",
+        "log": "سجل التسليم"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "سجل Teams"
+    },
+    "common": {
+        "add": "إضافة",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "save": "حفظ",
+        "saving": "جارٍ الحفظ...",
+        "cancel": "إلغاء",
+        "active": "نشط",
+        "inactive": "متوقف",
+        "never": "أبدًا",
+        "none": "لا شيء",
+        "confirmDelete": "حذف {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+        "optional": "اختياري",
+        "turnOn": "تشغيل",
+        "turnOff": "إيقاف",
+        "keepBlank": "اتركه فارغًا للإبقاء على القيمة المحفوظة."
+    },
+    "limited": {
+        "title": "بعض الأحداث تتطلب إصدارًا أحدث من Inventoros",
+        "body": "هذا الإصدار من Inventoros لا يعلن عن {events} بعد. يتم الاحتفاظ بقواعدها وستبدأ بالعمل بعد التحديث."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "أرسل أحداث Inventoros إلى قنوات Microsoft Teams. أضف قناة، ثم اختر ما تتلقاه في علامة التبويب \"القواعد\".",
+        "name": "الاسم",
+        "channels": "القنوات",
+        "channelsHelp": "كل قناة هي سير عمل في Teams ينشر في قناة أو محادثة، ولها حدّ إرسال وحالة خاصة بها.",
+        "addChannel": "إضافة قناة",
+        "editChannel": "تعديل القناة",
+        "noChannels": "لا توجد قناة بعد. أنشئ سير عمل في Teams، ثم أضف عنوان URL الخاص به هنا.",
+        "webhookUrl": "عنوان URL لخطاف الويب الخاص بسير العمل",
+        "webhookUrlHelp": "عنوان URL لمشغّل \"When a Teams webhook request is received\" في سير العمل. يُخزَّن مشفّرًا ولا يُعرض مرة أخرى.",
+        "rate": "الرسائل في الدقيقة",
+        "rateHelp": "تنتظر الرسائل الإضافية أول فترة متاحة. يبطئ Power Automate سير العمل المزدحم.",
+        "target": "الوجهة",
+        "health": "الحالة",
+        "healthy": "سليمة",
+        "failing": "{count} إخفاقات متتالية",
+        "unused": "لم تُستخدم بعد",
+        "lastSuccess": "آخر إرسال {when}",
+        "sendTest": "إرسال تجربة",
+        "rulesCount": "القواعد",
+        "setup": {
+            "title": "ربط قناة Teams",
+            "steps": [
+                "في Teams، افتح القناة، واختر \"خيارات إضافية\" (...) ثم \"Workflows\".",
+                "اختر القالب \"Send webhook alerts to a channel\" وأكمل المعالج.",
+                "انسخ عنوان URL لسير العمل الذي يعرضه Teams في النهاية.",
+                "أضف قناة هنا، والصق عنوان URL، وأرسل رسالة اختبار.",
+                "أضف قاعدة لاختيار الأحداث التي تتلقاها القناة."
+            ],
+            "guide": "دليل خطوة بخطوة"
+        }
+    },
+    "rules": {
+        "title": "القواعد",
+        "description": "ترسل كل قاعدة الأحداث التي تختارها إلى قناة واحدة، مع التصفية، فورًا أو كملخص.",
+        "add": "إضافة قاعدة",
+        "edit": "تعديل القاعدة",
+        "empty": "لا توجد قواعد بعد. أضف قناة أولًا، ثم قاعدة.",
+        "name": "الاسم",
+        "channel": "القناة",
+        "events": "الأحداث",
+        "filters": "عوامل التصفية",
+        "filtersHelp": "تنطبق عوامل التصفية على الأحداث التي تحمل تلك المعلومات، ولا تتم تصفية الأحداث الأخرى في القاعدة.",
+        "warehouses": "المستودعات",
+        "categories": "الفئات",
+        "anyWarehouse": "أي مستودع",
+        "anyCategory": "أي فئة",
+        "minQuantity": "الحد الأدنى للكمية",
+        "minQuantityHelp": "عدد الوحدات المعنية، مثل حجم تعديل المخزون.",
+        "minValue": "الحد الأدنى للقيمة",
+        "minValueHelp": "المبلغ المعني، مثل إجمالي الطلب أو قيمة التعديل.",
+        "delivery": "التسليم",
+        "digest": "الإرسال",
+        "digestOff": "كل حدث فورًا",
+        "digestHourly": "ملخص كل ساعة",
+        "digestDaily": "ملخص يومي",
+        "digestHour": "الملخص اليومي في",
+        "quietHours": "ساعات الهدوء",
+        "quietHelp": "تُحتجز الأحداث خلال ساعات الهدوء وتُرسل معًا عند انتهائها.",
+        "quietFrom": "من",
+        "quietTo": "إلى",
+        "timezone": "المنطقة الزمنية",
+        "schedule": "الجدول",
+        "immediate": "فورًا",
+        "dailyAt": "يوميًا في {hour}",
+        "quietSummary": "هدوء من {from} إلى {to}",
+        "noFilters": "بلا عوامل تصفية"
+    },
+    "groups": {
+        "stock": "المخزون",
+        "orders": "الطلبات",
+        "purchasing": "المشتريات",
+        "approvals": "الموافقات",
+        "returns": "المرتجعات",
+        "shipping": "الشحن",
+        "imports": "الاستيراد"
+    },
+    "events": {
+        "stock": {
+            "low": "مخزون منخفض",
+            "warehouse_low": "مخزون منخفض في مستودع",
+            "variant_low": "مخزون منخفض (متغير)",
+            "out": "نفد المخزون",
+            "adjusted": "تم تعديل المخزون"
+        },
+        "order": {
+            "created": "تم إنشاء طلب",
+            "approved": "تمت الموافقة على الطلب",
+            "shipped": "تم شحن الطلب",
+            "cancelled": "تم إلغاء الطلب"
+        },
+        "purchase_order": {
+            "sent": "تم إرسال أمر الشراء",
+            "received": "تم استلام أمر الشراء"
+        },
+        "approval": {
+            "requested": "تم طلب موافقة",
+            "decided": "تم البت في الموافقة"
+        },
+        "return": {
+            "requested": "تم طلب إرجاع"
+        },
+        "shipment": {
+            "delivered": "تم تسليم الشحنة"
+        },
+        "import": {
+            "finished": "اكتمل الاستيراد"
+        }
+    },
+    "log": {
+        "title": "سجل التسليم",
+        "description": "كل رسالة أُرسلت إلى Microsoft Teams أو احتُجزت لملخص أو أُعيدت محاولتها أو فشلت. يمكن إرسال الرسائل الفاشلة مرة أخرى.",
+        "all": "الكل",
+        "allChannels": "كل القنوات",
+        "when": "الوقت",
+        "message": "الرسالة",
+        "channel": "القناة",
+        "rule": "القاعدة",
+        "status": "الحالة",
+        "attempts": "المحاولات",
+        "details": "التفاصيل",
+        "resend": "إعادة الإرسال",
+        "resendAll": "إعادة إرسال كل الفاشلة",
+        "empty": "لا يوجد شيء هنا بعد.",
+        "test": "رسالة تجريبية",
+        "digestOf": "ملخص لـ {count} أحداث",
+        "heldUntil": "محتجزة حتى {when}",
+        "nextAttempt": "المحاولة التالية {when}",
+        "sentAt": "أُرسلت {when}",
+        "previous": "السابق",
+        "next": "التالي",
+        "page": "الصفحة {current} من {last}"
+    },
+    "status": {
+        "held": "محتجزة",
+        "batched": "ضمن ملخص",
+        "pending": "في الانتظار",
+        "sending": "جارٍ الإرسال",
+        "retrying": "إعادة المحاولة",
+        "sent": "أُرسلت",
+        "dead": "فشلت"
+    },
+    "permissions": {
+        "manage": {
+            "label": "إدارة Microsoft Teams",
+            "description": "إضافة قنوات Teams واختيار قواعد التوجيه وإرسال رسائل الاختبار وإعادة إرسال عمليات التسليم الفاشلة"
+        },
+        "view_log": {
+            "label": "عرض سجل تسليم Microsoft Teams",
+            "description": "معرفة الإشعارات التي أُرسلت إلى Microsoft Teams وسبب فشل أي منها"
+        }
+    }
+}

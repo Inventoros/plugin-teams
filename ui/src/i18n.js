@@ -4,9 +4,13 @@
 //
 // Keys are relative to the plugin: t('settings.title') resolves
 // plugins.teams.settings.title in the app's i18n.
-import en from './locales/en.json';
+// Every locale ships in the bundle (they are small), keyed by file name:
+// ar, de, en, ..., pt-BR, zh-CN, the same names as the app's locales.
+const files = import.meta.glob('./locales/*.json', { eager: true, import: 'default' });
 
-const messages = { en };
+const messages = Object.fromEntries(
+    Object.entries(files).map(([path, tree]) => [path.replace(/^.*\/(.+)\.json$/, '$1'), tree]),
+);
 
 const lookup = (tree, key) =>
     key.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), tree);

@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "채널",
+        "rules": "규칙",
+        "log": "전송 기록"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams 기록"
+    },
+    "common": {
+        "add": "추가",
+        "edit": "편집",
+        "delete": "삭제",
+        "save": "저장",
+        "saving": "저장 중...",
+        "cancel": "취소",
+        "active": "활성",
+        "inactive": "꺼짐",
+        "never": "없음",
+        "none": "없음",
+        "confirmDelete": "{name}을(를) 삭제할까요? 이 작업은 되돌릴 수 없습니다.",
+        "optional": "선택 사항",
+        "turnOn": "켜기",
+        "turnOff": "끄기",
+        "keepBlank": "저장된 값을 유지하려면 비워 두세요."
+    },
+    "limited": {
+        "title": "일부 이벤트는 최신 버전의 Inventoros가 필요합니다",
+        "body": "이 Inventoros는 아직 {events}을(를) 알리지 않습니다. 해당 규칙은 유지되며 업데이트 후 작동을 시작합니다."
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Inventoros 이벤트를 Microsoft Teams 채널로 보냅니다. 채널을 추가한 다음 규칙 탭에서 받을 내용을 선택하세요.",
+        "name": "이름",
+        "channels": "채널",
+        "channelsHelp": "각 채널은 채널이나 채팅에 게시하는 Teams 워크플로이며, 자체 전송 한도와 상태를 가집니다.",
+        "addChannel": "채널 추가",
+        "editChannel": "채널 편집",
+        "noChannels": "아직 채널이 없습니다. Teams에서 워크플로를 만든 다음 여기에 URL을 추가하세요.",
+        "webhookUrl": "워크플로 웹후크 URL",
+        "webhookUrlHelp": "워크플로의 \"When a Teams webhook request is received\" 트리거 URL입니다. 암호화되어 저장되며 다시 표시되지 않습니다.",
+        "rate": "분당 메시지 수",
+        "rateHelp": "초과 메시지는 다음 빈 슬롯을 기다립니다. Power Automate는 바쁜 워크플로의 속도를 늦춥니다.",
+        "target": "대상",
+        "health": "상태",
+        "healthy": "정상",
+        "failing": "{count}회 연속 실패",
+        "unused": "아직 사용 안 함",
+        "lastSuccess": "마지막 전송 {when}",
+        "sendTest": "테스트 전송",
+        "rulesCount": "규칙",
+        "setup": {
+            "title": "Teams 채널 연결",
+            "steps": [
+                "Teams에서 채널을 열고 추가 옵션(...)을 선택한 다음 워크플로를 선택합니다.",
+                "\"Send webhook alerts to a channel\" 템플릿을 선택하고 마법사를 완료합니다.",
+                "마지막에 Teams가 표시하는 워크플로 URL을 복사합니다.",
+                "여기에서 채널을 추가하고 URL을 붙여 넣은 다음 테스트 메시지를 보냅니다.",
+                "규칙을 추가해 채널이 받을 이벤트를 선택합니다."
+            ],
+            "guide": "단계별 가이드"
+        }
+    },
+    "rules": {
+        "title": "규칙",
+        "description": "각 규칙은 선택한 이벤트를 필터링하여 하나의 채널로 즉시 또는 요약으로 보냅니다.",
+        "add": "규칙 추가",
+        "edit": "규칙 편집",
+        "empty": "아직 규칙이 없습니다. 먼저 채널을 추가한 다음 규칙을 추가하세요.",
+        "name": "이름",
+        "channel": "채널",
+        "events": "이벤트",
+        "filters": "필터",
+        "filtersHelp": "필터는 해당 정보가 포함된 이벤트에 적용되며, 규칙의 다른 이벤트는 필터링되지 않습니다.",
+        "warehouses": "창고",
+        "categories": "카테고리",
+        "anyWarehouse": "모든 창고",
+        "anyCategory": "모든 카테고리",
+        "minQuantity": "최소 수량",
+        "minQuantityHelp": "관련 수량입니다. 예: 재고 조정 규모.",
+        "minValue": "최소 금액",
+        "minValueHelp": "관련 금액입니다. 예: 주문 합계 또는 조정 금액.",
+        "delivery": "전송",
+        "digest": "보내기",
+        "digestOff": "이벤트마다 즉시",
+        "digestHourly": "매시간 요약",
+        "digestDaily": "일일 요약",
+        "digestHour": "일일 요약 시간",
+        "quietHours": "방해 금지 시간",
+        "quietHelp": "방해 금지 시간 중의 이벤트는 보류되었다가 종료 시 한꺼번에 전송됩니다.",
+        "quietFrom": "시작",
+        "quietTo": "종료",
+        "timezone": "시간대",
+        "schedule": "일정",
+        "immediate": "즉시",
+        "dailyAt": "매일 {hour}",
+        "quietSummary": "{from}부터 {to}까지 방해 금지",
+        "noFilters": "필터 없음"
+    },
+    "groups": {
+        "stock": "재고",
+        "orders": "주문",
+        "purchasing": "구매",
+        "approvals": "승인",
+        "returns": "반품",
+        "shipping": "배송",
+        "imports": "가져오기"
+    },
+    "events": {
+        "stock": {
+            "low": "재고 부족",
+            "warehouse_low": "창고 재고 부족",
+            "variant_low": "재고 부족(옵션)",
+            "out": "품절",
+            "adjusted": "재고 조정됨"
+        },
+        "order": {
+            "created": "주문 생성됨",
+            "approved": "주문 승인됨",
+            "shipped": "주문 발송됨",
+            "cancelled": "주문 취소됨"
+        },
+        "purchase_order": {
+            "sent": "구매 주문서 발송됨",
+            "received": "구매 주문서 입고됨"
+        },
+        "approval": {
+            "requested": "승인 요청됨",
+            "decided": "승인 결정됨"
+        },
+        "return": {
+            "requested": "반품 요청됨"
+        },
+        "shipment": {
+            "delivered": "배송 완료"
+        },
+        "import": {
+            "finished": "가져오기 완료"
+        }
+    },
+    "log": {
+        "title": "전송 기록",
+        "description": "Microsoft Teams로 보내졌거나, 요약을 위해 보류되었거나, 재시도되었거나, 실패한 모든 메시지입니다. 실패한 메시지는 다시 보낼 수 있습니다.",
+        "all": "전체",
+        "allChannels": "모든 채널",
+        "when": "시간",
+        "message": "메시지",
+        "channel": "채널",
+        "rule": "규칙",
+        "status": "상태",
+        "attempts": "시도 횟수",
+        "details": "세부 정보",
+        "resend": "다시 보내기",
+        "resendAll": "실패한 항목 모두 다시 보내기",
+        "empty": "아직 항목이 없습니다.",
+        "test": "테스트 메시지",
+        "digestOf": "이벤트 {count}개 요약",
+        "heldUntil": "{when}까지 보류",
+        "nextAttempt": "다음 시도 {when}",
+        "sentAt": "전송됨 {when}",
+        "previous": "이전",
+        "next": "다음",
+        "page": "{current} / {last} 페이지"
+    },
+    "status": {
+        "held": "보류됨",
+        "batched": "요약에 포함",
+        "pending": "대기 중",
+        "sending": "전송 중",
+        "retrying": "재시도 중",
+        "sent": "전송됨",
+        "dead": "실패"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Microsoft Teams 관리",
+            "description": "Teams 채널 추가, 라우팅 규칙 선택, 테스트 메시지 전송, 실패한 전송 재전송"
+        },
+        "view_log": {
+            "label": "Microsoft Teams 전송 기록 보기",
+            "description": "Microsoft Teams로 보낸 알림과 실패한 이유 확인"
+        }
+    }
+}

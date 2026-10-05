@@ -143,7 +143,7 @@ final class TeamsPlugin
     {
         register_menu_item([
             'label' => 'Microsoft Teams',
-            'label_key' => 'plugins.teams.nav.settings',
+            'label_key' => 'plugins.teams.menu.settings',
             'route' => self::ROUTE.'settings',
             'permission' => Permissions::manage(),
             'position' => 910,
@@ -153,7 +153,7 @@ final class TeamsPlugin
         if (Permissions::canRegister()) {
             register_menu_item([
                 'label' => 'Teams log',
-                'label_key' => 'plugins.teams.nav.log',
+                'label_key' => 'plugins.teams.menu.log',
                 'route' => self::ROUTE.'log',
                 'permission' => Permissions::VIEW_LOG,
                 'position' => 911,

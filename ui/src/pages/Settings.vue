@@ -1,39 +1,73 @@
 <script setup>
-// The plugin's settings page, rendered by register_page('teams.settings').
-// Layout, building blocks and Inertia come from the app (window.Inventoros),
-// so the page looks and behaves like a core page and shares its state.
-import { computed } from 'vue';
+// Teams channels: each one is a Teams Workflows webhook. The URL is the
+// secret (it carries the trigger's signature), so it is write-only here: the
+// page only ever receives a masked value.
+import { computed, ref } from 'vue';
 import { t } from '../i18n.js';
+import TeamsNav from '../components/TeamsNav.vue';
 
 const {
     layouts: { AppLayout },
-    ui,
-    Inertia: { Head, useForm },
+    Inertia: { Head, router, useForm },
+    ui: { PageHeader, Button, Badge, Modal },
 } = window.Inventoros;
-
-const { PageHeader, Card, Button } = ui;
-// Newer cores share their form input; older ones get a native input styled
-// with the same design tokens.
-const Input = ui.Input ?? null;
 
 const props = defineProps({
     title: { type: String, default: 'Microsoft Teams' },
-    settings: { type: Object, required: true },
-    activity: { type: Array, default: () => [] },
-    updateUrl: { type: String, required: true },
+    channels: { type: Array, default: () => [] },
+    limited: { type: Object, default: () => ({}) },
+    urls: { type: Object, required: true },
+    can: { type: Object, default: () => ({ manage: true, viewLog: true }) },
 });
 
-const form = useForm({
-    greeting: props.settings.greeting ?? '',
-    log_low_stock: Boolean(props.settings.log_low_stock),
+const GUIDE_URL = 'https://github.com/Inventoros/plugin-teams/blob/main/docs/SETUP.md';
+
+const when = (iso) => (iso ? new Date(iso).toLocaleString(document.documentElement.lang || undefined) : t('common.never'));
+const limitedEvents = computed(() => Object.keys(props.limited).map((type) => t(`events.${type}`)).join(', '));
+const steps = computed(() => {
+    const list = t('settings.setup.steps');
+    return Array.isArray(list) ? list : [1, 2, 3, 4, 5].map((n) => t(`settings.setup.steps.${n - 1}`));
 });
 
-const submit = () => form.put(props.updateUrl, { preserveScroll: true });
+const channelModal = ref(false);
+const editingChannel = ref(null);
+const channelForm = useForm({ name: '', webhook_url: '', rate_per_minute: 20, is_active: true });
 
-const formatDate = (iso) =>
-    iso ? new Date(iso).toLocaleString(document.documentElement.lang || undefined) : '';
+const openChannel = (channel = null) => {
+    editingChannel.value = channel;
+    channelForm.clearErrors();
+    channelForm.name = channel?.name ?? '';
+    channelForm.webhook_url = '';
+    channelForm.rate_per_minute = channel?.rate_per_minute ?? 20;
+    channelForm.is_active = channel?.is_active ?? true;
+    channelModal.value = true;
+};
 
-const hasActivity = computed(() => props.activity.length > 0);
+const saveChannel = () => {
+    const options = { preserveScroll: true, onSuccess: () => { channelModal.value = false; } };
+    if (editingChannel.value) {
+        channelForm.put(`${props.urls.actions}/channels/${editingChannel.value.id}`, options);
+    } else {
+        channelForm.post(`${props.urls.actions}/channels`, options);
+    }
+};
+
+const testChannel = (channel) => router.post(`${props.urls.actions}/channels/${channel.id}/test`, {}, { preserveScroll: true });
+const deleteChannel = (channel) => {
+    if (window.confirm(t('common.confirmDelete', { name: channel.name }))) {
+        router.delete(`${props.urls.actions}/channels/${channel.id}`, { preserveScroll: true });
+    }
+};
+
+const health = (channel) => {
+    if (channel.consecutive_failures > 0) {
+        return { variant: 'danger', label: t('settings.failing', { count: channel.consecutive_failures }) };
+    }
+    if (channel.last_success_at) {
+        return { variant: 'success', label: t('settings.healthy') };
+    }
+    return { variant: 'neutral', label: t('settings.unused') };
+};
 </script>
 
 <template>
@@ -41,140 +75,107 @@ const hasActivity = computed(() => props.activity.length > 0);
     <AppLayout>
         <div class="teams-page">
             <PageHeader :title="t('settings.title')" :description="t('settings.description')" />
+            <TeamsNav current="settings" :urls="urls" :can="can" />
 
-            <p class="teams-greeting">{{ settings.greeting }}</p>
+            <div v-if="limitedEvents" class="teams-notice" role="status">
+                <strong>{{ t('limited.title') }}</strong>
+                {{ t('limited.body', { events: limitedEvents }) }}
+            </div>
 
-            <Card>
-                <form class="teams-form" @submit.prevent="submit">
-                    <div class="teams-field">
-                        <label for="teams-greeting" class="teams-label">{{ t('settings.greeting') }}</label>
-                        <component
-                            :is="Input"
-                            v-if="Input"
-                            id="teams-greeting"
-                            v-model="form.greeting"
-                            :invalid="Boolean(form.errors.greeting)"
-                            maxlength="120"
-                        />
-                        <input
-                            v-else
-                            id="teams-greeting"
-                            v-model="form.greeting"
-                            class="teams-input"
-                            type="text"
-                            maxlength="120"
-                        />
-                        <p class="teams-help">{{ t('settings.greetingHelp') }}</p>
-                        <p v-if="form.errors.greeting" class="teams-error">{{ form.errors.greeting }}</p>
-                    </div>
-
-                    <div class="teams-field teams-check">
-                        <input id="teams-log-low-stock" v-model="form.log_low_stock" type="checkbox" />
-                        <div>
-                            <label for="teams-log-low-stock" class="teams-label">{{ t('settings.logLowStock') }}</label>
-                            <p class="teams-help">{{ t('settings.logLowStockHelp') }}</p>
-                        </div>
-                    </div>
-
+            <section class="teams-section" aria-labelledby="teams-channels-title">
+                <div class="teams-section-head">
                     <div>
-                        <Button type="submit" :disabled="form.processing">
-                            {{ form.processing ? t('settings.saving') : t('settings.save') }}
-                        </Button>
+                        <h2 id="teams-channels-title" class="teams-section-title">{{ t('settings.channels') }}</h2>
+                        <p class="teams-help">{{ t('settings.channelsHelp') }}</p>
+                    </div>
+                    <Button @click="openChannel()">{{ t('settings.addChannel') }}</Button>
+                </div>
+
+                <div class="teams-table-wrap">
+                    <table v-if="channels.length" class="teams-table">
+                        <thead>
+                            <tr>
+                                <th>{{ t('settings.name') }}</th>
+                                <th>{{ t('settings.target') }}</th>
+                                <th>{{ t('settings.rate') }}</th>
+                                <th>{{ t('settings.health') }}</th>
+                                <th>{{ t('settings.rulesCount') }}</th>
+                                <th><span class="teams-visually-hidden">{{ t('common.edit') }}</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="channel in channels" :key="channel.id">
+                                <td>
+                                    <div>{{ channel.name }}</div>
+                                    <div v-if="!channel.is_active" class="teams-muted">{{ t('common.inactive') }}</div>
+                                </td>
+                                <td><span class="teams-mono">{{ channel.webhook_mask }}</span></td>
+                                <td>{{ channel.rate_per_minute }}</td>
+                                <td>
+                                    <Badge :variant="health(channel).variant" size="sm" dot>{{ health(channel).label }}</Badge>
+                                    <div v-if="channel.last_success_at" class="teams-muted">{{ t('settings.lastSuccess', { when: when(channel.last_success_at) }) }}</div>
+                                    <div v-if="channel.last_error && channel.consecutive_failures" class="teams-error">{{ channel.last_error }}</div>
+                                </td>
+                                <td>{{ channel.rules_count }}</td>
+                                <td>
+                                    <div class="teams-row-actions">
+                                        <Button size="sm" variant="secondary" @click="testChannel(channel)">{{ t('settings.sendTest') }}</Button>
+                                        <Button size="sm" variant="ghost" @click="openChannel(channel)">{{ t('common.edit') }}</Button>
+                                        <Button size="sm" variant="ghost" @click="deleteChannel(channel)">{{ t('common.delete') }}</Button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p v-else class="teams-empty">{{ t('settings.noChannels') }}</p>
+                </div>
+            </section>
+
+            <section class="teams-section teams-setup" aria-labelledby="teams-setup-title">
+                <h2 id="teams-setup-title" class="teams-section-title">{{ t('settings.setup.title') }}</h2>
+                <ol class="teams-steps">
+                    <li v-for="(step, index) in steps" :key="index">{{ step }}</li>
+                </ol>
+                <a class="teams-link ds-focus-ring" :href="GUIDE_URL" target="_blank" rel="noopener noreferrer">{{ t('settings.setup.guide') }}</a>
+            </section>
+
+            <Modal :show="channelModal" max-width="lg" @close="channelModal = false">
+                <form class="teams-form" @submit.prevent="saveChannel">
+                    <h2 class="teams-form-title">{{ editingChannel ? t('settings.editChannel') : t('settings.addChannel') }}</h2>
+
+                    <div class="teams-field">
+                        <label for="teams-channel-name">{{ t('settings.name') }}</label>
+                        <input id="teams-channel-name" v-model="channelForm.name" class="teams-input" required maxlength="120" />
+                        <span v-if="channelForm.errors.name" class="teams-field-error">{{ channelForm.errors.name }}</span>
+                    </div>
+
+                    <div class="teams-field">
+                        <label for="teams-channel-url">{{ t('settings.webhookUrl') }}</label>
+                        <input id="teams-channel-url" v-model="channelForm.webhook_url" class="teams-input teams-mono" type="url" autocomplete="off" spellcheck="false"
+                            :placeholder="editingChannel?.webhook_mask || 'https://....environment.api.powerplatform.com/powerautomate/automations/direct/workflows/...'" :required="!editingChannel" />
+                        <span class="teams-field-help">{{ t('settings.webhookUrlHelp') }}<template v-if="editingChannel"> {{ t('common.keepBlank') }}</template></span>
+                        <span v-if="channelForm.errors.webhook_url" class="teams-field-error">{{ channelForm.errors.webhook_url }}</span>
+                    </div>
+
+                    <div class="teams-grid">
+                        <div class="teams-field">
+                            <label for="teams-channel-rate">{{ t('settings.rate') }}</label>
+                            <input id="teams-channel-rate" v-model.number="channelForm.rate_per_minute" class="teams-input" type="number" min="1" max="60" />
+                            <span class="teams-field-help">{{ t('settings.rateHelp') }}</span>
+                            <span v-if="channelForm.errors.rate_per_minute" class="teams-field-error">{{ channelForm.errors.rate_per_minute }}</span>
+                        </div>
+                        <label class="teams-check">
+                            <input v-model="channelForm.is_active" type="checkbox" />
+                            <span>{{ t('common.active') }}</span>
+                        </label>
+                    </div>
+
+                    <div class="teams-form-actions">
+                        <Button variant="ghost" @click="channelModal = false">{{ t('common.cancel') }}</Button>
+                        <Button type="submit" :loading="channelForm.processing">{{ channelForm.processing ? t('common.saving') : t('common.save') }}</Button>
                     </div>
                 </form>
-            </Card>
-
-            <Card class="teams-activity">
-                <h2 class="teams-heading">{{ t('settings.activity') }}</h2>
-                <ul v-if="hasActivity" class="teams-list">
-                    <li v-for="line in activity" :key="line.id">
-                        <span class="teams-type">{{ line.type }}</span>
-                        <span>{{ line.message }}</span>
-                        <time :datetime="line.created_at" class="teams-help">{{ formatDate(line.created_at) }}</time>
-                    </li>
-                </ul>
-                <p v-else class="teams-help">{{ t('settings.noActivity') }}</p>
-            </Card>
+            </Modal>
         </div>
     </AppLayout>
 </template>
-
-<style scoped>
-/* The app's Tailwind build does not scan plugins: style with the design
-   tokens (HSL triplets that follow the light and dark theme). */
-.teams-page {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-.teams-greeting {
-    color: hsl(var(--text-secondary));
-}
-.teams-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 36rem;
-}
-.teams-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-}
-.teams-check {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 0.75rem;
-}
-.teams-label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: hsl(var(--text-primary));
-}
-.teams-input {
-    border: 1px solid hsl(var(--border-subtle));
-    background: hsl(var(--surface-canvas));
-    color: hsl(var(--text-primary));
-    border-radius: 0.375rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-}
-.teams-input:focus {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 1px;
-}
-.teams-help {
-    font-size: 0.75rem;
-    color: hsl(var(--text-tertiary));
-}
-.teams-error {
-    font-size: 0.75rem;
-    color: hsl(var(--status-danger));
-}
-.teams-heading {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: hsl(var(--text-primary));
-    margin-bottom: 0.75rem;
-}
-.teams-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    color: hsl(var(--text-primary));
-}
-.teams-list li {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: baseline;
-}
-.teams-type {
-    font-size: 0.75rem;
-    padding: 0 0.375rem;
-    border-radius: 0.25rem;
-    background: hsl(var(--accent-soft));
-    color: hsl(var(--text-secondary));
-}
-</style>

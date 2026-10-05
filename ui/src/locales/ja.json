@@ -1,0 +1,185 @@
+{
+    "nav": {
+        "channels": "チャンネル",
+        "rules": "ルール",
+        "log": "配信ログ"
+    },
+    "menu": {
+        "settings": "Microsoft Teams",
+        "log": "Teams ログ"
+    },
+    "common": {
+        "add": "追加",
+        "edit": "編集",
+        "delete": "削除",
+        "save": "保存",
+        "saving": "保存中...",
+        "cancel": "キャンセル",
+        "active": "有効",
+        "inactive": "オフ",
+        "never": "なし",
+        "none": "なし",
+        "confirmDelete": "{name} を削除しますか？この操作は元に戻せません。",
+        "optional": "任意",
+        "turnOn": "オンにする",
+        "turnOff": "オフにする",
+        "keepBlank": "保存済みの値を維持する場合は空欄のままにしてください。"
+    },
+    "limited": {
+        "title": "一部のイベントには新しいバージョンの Inventoros が必要です",
+        "body": "この Inventoros はまだ {events} を通知しません。これらのルールは保持され、アップデート後に動作を開始します。"
+    },
+    "settings": {
+        "title": "Microsoft Teams",
+        "description": "Inventoros のイベントを Microsoft Teams のチャネルに送信します。チャネルを追加し、[ルール] タブで受け取る内容を選びます。",
+        "name": "名前",
+        "channels": "チャンネル",
+        "channelsHelp": "各チャネルは、チャネルまたはチャットに投稿する Teams ワークフローで、送信レート制限と状態をそれぞれ持ちます。",
+        "addChannel": "チャンネルを追加",
+        "editChannel": "チャンネルを編集",
+        "noChannels": "チャネルはまだありません。Teams でワークフローを作成し、その URL をここに追加してください。",
+        "webhookUrl": "ワークフローの Webhook URL",
+        "webhookUrlHelp": "ワークフローの「When a Teams webhook request is received」トリガーの URL です。暗号化して保存され、再表示されません。",
+        "rate": "1 分あたりのメッセージ数",
+        "rateHelp": "超過したメッセージは次の空き枠を待ちます。Power Automate は混雑したワークフローを減速させます。",
+        "target": "送信先",
+        "health": "状態",
+        "healthy": "正常",
+        "failing": "{count} 回連続で失敗",
+        "unused": "未使用",
+        "lastSuccess": "最終送信 {when}",
+        "sendTest": "テスト送信",
+        "rulesCount": "ルール",
+        "setup": {
+            "title": "Teams チャネルを接続する",
+            "steps": [
+                "Teams でチャネルを開き、[その他のオプション] (...) から [ワークフロー] を選びます。",
+                "テンプレート「Send webhook alerts to a channel」を選び、ウィザードを完了します。",
+                "最後に Teams に表示されるワークフローの URL をコピーします。",
+                "ここでチャネルを追加し、URL を貼り付けてテストメッセージを送信します。",
+                "ルールを追加して、チャネルが受け取るイベントを選びます。"
+            ],
+            "guide": "手順ガイド"
+        }
+    },
+    "rules": {
+        "title": "ルール",
+        "description": "各ルールは、選択したイベントをフィルターした上で 1 つのチャンネルに即時またはダイジェストで送信します。",
+        "add": "ルールを追加",
+        "edit": "ルールを編集",
+        "empty": "ルールはまだありません。先にチャンネルを追加してから、ルールを追加してください。",
+        "name": "名前",
+        "channel": "チャンネル",
+        "events": "イベント",
+        "filters": "フィルター",
+        "filtersHelp": "フィルターはその情報を含むイベントに適用されます。ルール内のその他のイベントはフィルターされません。",
+        "warehouses": "倉庫",
+        "categories": "カテゴリ",
+        "anyWarehouse": "すべての倉庫",
+        "anyCategory": "すべてのカテゴリ",
+        "minQuantity": "最小数量",
+        "minQuantityHelp": "対象となる数量。例: 在庫調整の数量。",
+        "minValue": "最小金額",
+        "minValueHelp": "対象となる金額。例: 注文合計や調整額。",
+        "delivery": "配信",
+        "digest": "送信",
+        "digestOff": "イベントごとに即時",
+        "digestHourly": "1 時間ごとのダイジェスト",
+        "digestDaily": "日次ダイジェスト",
+        "digestHour": "日次ダイジェストの送信時刻",
+        "quietHours": "通知停止時間",
+        "quietHelp": "通知停止時間中のイベントは保留され、終了時にまとめて送信されます。",
+        "quietFrom": "開始",
+        "quietTo": "終了",
+        "timezone": "タイムゾーン",
+        "schedule": "スケジュール",
+        "immediate": "即時",
+        "dailyAt": "毎日 {hour}",
+        "quietSummary": "{from} から {to} まで通知停止",
+        "noFilters": "フィルターなし"
+    },
+    "groups": {
+        "stock": "在庫",
+        "orders": "注文",
+        "purchasing": "購買",
+        "approvals": "承認",
+        "returns": "返品",
+        "shipping": "配送",
+        "imports": "インポート"
+    },
+    "events": {
+        "stock": {
+            "low": "在庫僅少",
+            "warehouse_low": "倉庫の在庫僅少",
+            "variant_low": "在庫僅少 (バリエーション)",
+            "out": "在庫切れ",
+            "adjusted": "在庫調整"
+        },
+        "order": {
+            "created": "注文作成",
+            "approved": "注文承認",
+            "shipped": "注文発送",
+            "cancelled": "注文キャンセル"
+        },
+        "purchase_order": {
+            "sent": "発注書送信",
+            "received": "発注書入荷"
+        },
+        "approval": {
+            "requested": "承認リクエスト",
+            "decided": "承認の決定"
+        },
+        "return": {
+            "requested": "返品リクエスト"
+        },
+        "shipment": {
+            "delivered": "配送完了"
+        },
+        "import": {
+            "finished": "インポート完了"
+        }
+    },
+    "log": {
+        "title": "配信ログ",
+        "description": "Microsoft Teams に送信された、ダイジェスト用に保留された、再試行された、または失敗したすべてのメッセージです。失敗したメッセージは再送信できます。",
+        "all": "すべて",
+        "allChannels": "すべてのチャンネル",
+        "when": "日時",
+        "message": "メッセージ",
+        "channel": "チャンネル",
+        "rule": "ルール",
+        "status": "ステータス",
+        "attempts": "試行回数",
+        "details": "詳細",
+        "resend": "再送信",
+        "resendAll": "失敗分をすべて再送信",
+        "empty": "まだ何もありません。",
+        "test": "テストメッセージ",
+        "digestOf": "{count} 件のイベントのダイジェスト",
+        "heldUntil": "{when} まで保留",
+        "nextAttempt": "次回試行 {when}",
+        "sentAt": "送信 {when}",
+        "previous": "前へ",
+        "next": "次へ",
+        "page": "{current} / {last} ページ"
+    },
+    "status": {
+        "held": "保留中",
+        "batched": "ダイジェスト内",
+        "pending": "待機中",
+        "sending": "送信中",
+        "retrying": "再試行中",
+        "sent": "送信済み",
+        "dead": "失敗"
+    },
+    "permissions": {
+        "manage": {
+            "label": "Microsoft Teams の管理",
+            "description": "Teams チャネルの追加、ルーティングルールの選択、テストメッセージの送信、失敗した配信の再送信"
+        },
+        "view_log": {
+            "label": "Microsoft Teams の配信ログを表示",
+            "description": "Microsoft Teams に送信された通知と、失敗した理由を確認する"
+        }
+    }
+}
