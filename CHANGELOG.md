@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ### Fixed
 
+- Retry-After dates are interpreted in GMT even when the worker runs in a different timezone.
+
 - Overnight quiet hours ending in the skipped spring hour no longer delay the following night's messages by an extra hour.
 
 - Daily digests return to the selected local hour on the day after a spring clock change.
