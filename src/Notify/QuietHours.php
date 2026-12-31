@@ -52,7 +52,9 @@ final class QuietHours
         $end = $local->setTime(intdiv((int) $this->end, 60), (int) $this->end % 60);
 
         if ($end->lessThanOrEqualTo($local)) {
-            $end = $end->addDay();
+            // The end time may not exist today. Reapply the selected
+            // wall time on tomorrow's date instead of shifting it too.
+            $end = $local->addDay()->setTime(intdiv((int) $this->end, 60), (int) $this->end % 60);
         }
 
         return $end->utc();

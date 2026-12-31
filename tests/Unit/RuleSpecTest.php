@@ -96,6 +96,14 @@ final class RuleSpecTest extends TestCase
         $this->assertSame($quiet, $hours->contains(CarbonImmutable::parse('2026-10-05 '.$at, 'UTC')));
     }
 
+    public function test_an_overnight_window_ends_at_the_configured_time_after_a_skipped_hour(): void
+    {
+        $hours = QuietHours::make('22:00', '02:30', 'America/Toronto');
+        $late = CarbonImmutable::parse('2026-03-08 23:00', 'America/Toronto');
+
+        $this->assertSame('2026-03-09 06:30', $hours->endAfter($late)->format('Y-m-d H:i'));
+    }
+
     public function test_quiet_hours_follow_the_rule_timezone(): void
     {
         // 03:00 UTC is 23:00 in Toronto (EDT, UTC-4) on the previous day.
