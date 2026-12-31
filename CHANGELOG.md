@@ -4,6 +4,10 @@ All notable changes to this plugin are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Fixed
+
+- Daily digests return to the selected local hour on the day after a spring clock change.
+
 ## [1.0.0] - 2026-10-05
 
 ### Added

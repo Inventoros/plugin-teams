@@ -132,7 +132,9 @@ final class RuleSpec
 
         $at = $local->setTime($this->digestHour, 0);
 
-        return ($at->greaterThan($local) ? $at : $at->addDay())->utc();
+        // A missing hour on a spring-forward day normalises to a later
+        // time. Apply the requested hour afresh on tomorrow's date.
+        return ($at->greaterThan($local) ? $at : $local->addDay()->setTime($this->digestHour, 0))->utc();
     }
 
     public function isDigest(): bool

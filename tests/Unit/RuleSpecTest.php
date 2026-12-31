@@ -132,6 +132,15 @@ final class RuleSpecTest extends TestCase
         $this->assertSame('2026-10-06 06:00', $spec->deliverAfter(CarbonImmutable::parse('2026-10-05 07:00', 'UTC'))?->format('Y-m-d H:i'));
     }
 
+    public function test_the_daily_digest_returns_to_its_chosen_hour_after_the_spring_clock_change(): void
+    {
+        $spec = RuleSpec::fromArray(['digest' => 'daily', 'digest_hour' => 2, 'timezone' => 'America/Toronto']);
+
+        // The missing 02:00 on March 8 must not shift March 9 to 03:00.
+        $now = CarbonImmutable::parse('2026-03-08 16:00', 'UTC');
+        $this->assertSame('2026-03-09 06:00', $spec->digestWindowEnd($now)->format('Y-m-d H:i'));
+    }
+
     public function test_a_digest_due_in_quiet_hours_waits_for_them_to_end(): void
     {
         $spec = RuleSpec::fromArray(['events' => [E::ORDER_CREATED], 'digest' => 'hourly', 'quiet_start' => '22:00', 'quiet_end' => '06:00']);
