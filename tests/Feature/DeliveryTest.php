@@ -76,6 +76,20 @@ final class DeliveryTest extends TestCase
         $this->assertSame(429, $delivery->fresh()->last_status_code);
     }
 
+    public function test_retry_after_dates_are_always_interpreted_as_gmt(): void
+    {
+        $this->freezeTime();
+        Http::fake(['*.environment.api.powerplatform.com/*' => Http::response('', 429, ['Retry-After' => now()->addSeconds(90)->toRfc7231String()])]);
+        $delivery = $this->pendingDelivery();
+        $original = date_default_timezone_get();
+        try {
+            date_default_timezone_set('America/Toronto');
+            $this->assertSame(90, $this->send($delivery));
+        } finally {
+            date_default_timezone_set($original);
+        }
+    }
+
     public function test_a_retry_after_given_as_a_date_is_honoured(): void
     {
         $this->freezeTime();

@@ -96,6 +96,14 @@ final class RuleSpecTest extends TestCase
         $this->assertSame($quiet, $hours->contains(CarbonImmutable::parse('2026-10-05 '.$at, 'UTC')));
     }
 
+    public function test_an_overnight_window_ends_at_the_configured_time_after_a_skipped_hour(): void
+    {
+        $hours = QuietHours::make('22:00', '02:30', 'America/Toronto');
+        $late = CarbonImmutable::parse('2026-03-08 23:00', 'America/Toronto');
+
+        $this->assertSame('2026-03-09 06:30', $hours->endAfter($late)->format('Y-m-d H:i'));
+    }
+
     public function test_quiet_hours_follow_the_rule_timezone(): void
     {
         // 03:00 UTC is 23:00 in Toronto (EDT, UTC-4) on the previous day.
@@ -130,6 +138,15 @@ final class RuleSpecTest extends TestCase
         $this->assertSame('2026-10-05 06:00', $spec->deliverAfter(CarbonImmutable::parse('2026-10-05 05:00', 'UTC'))?->format('Y-m-d H:i'));
         // After 08:00 local it waits for tomorrow.
         $this->assertSame('2026-10-06 06:00', $spec->deliverAfter(CarbonImmutable::parse('2026-10-05 07:00', 'UTC'))?->format('Y-m-d H:i'));
+    }
+
+    public function test_the_daily_digest_returns_to_its_chosen_hour_after_the_spring_clock_change(): void
+    {
+        $spec = RuleSpec::fromArray(['digest' => 'daily', 'digest_hour' => 2, 'timezone' => 'America/Toronto']);
+
+        // The missing 02:00 on March 8 must not shift March 9 to 03:00.
+        $now = CarbonImmutable::parse('2026-03-08 16:00', 'UTC');
+        $this->assertSame('2026-03-09 06:00', $spec->digestWindowEnd($now)->format('Y-m-d H:i'));
     }
 
     public function test_a_digest_due_in_quiet_hours_waits_for_them_to_end(): void

@@ -122,7 +122,7 @@ final class TeamsApi
         }
 
         try {
-            $at = CarbonImmutable::createFromFormat(DATE_RFC7231, $header);
+            $at = CarbonImmutable::createFromFormat('D, d M Y H:i:s \G\M\T', $header, 'UTC');
         } catch (Throwable) {
             return null;
         }
